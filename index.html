@@ -3,77 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14251d">
-  <meta name="description" content="Zephyr Lodge — naturaleza, aventura y descanso en Lanquín, Alta Verapaz, Guatemala.">
-  <title>Zephyr Lodge | Find your wild</title>
+  <meta name="theme-color" content="#0B8A3E">
+  <meta name="description" content="Zephyr Lodge en Lanquín, Alta Verapaz: piscina, vistas a la montaña y una base para explorar Guatemala.">
+  <title>Zephyr Lodge | Respira montaña en Lanquín</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zephyr Lodge | Respira montaña en Lanquín">
+  <meta property="og:description" content="Un lodge en las montañas de Lanquín para descansar, conectar y vivir Guatemala de cerca.">
+  <meta property="og:image" content="assets/62f9b852.webp">
+  <meta property="og:locale" content="es_GT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Zephyr Lodge",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Barrio Esquipulas",
+      "addressLocality": "Lanquín",
+      "addressRegion": "Alta Verapaz",
+      "addressCountry": "GT"
+    },
+    "telephone": "+50246460909",
+    "email": "zephyrlodgelanquin@gmail.com",
+    "url": "https://zephyrlodgelanquin.com/"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="preloader" aria-hidden="true"><span class="loader-mark">Z</span><span>ZEHPYR LODGE</span></div>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <div class="preloader" aria-hidden="true"><span class="loader-mark">Z</span><span>ZEPHYR LODGE</span></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Zephyr Lodge, inicio"><span class="brand-mark">Z</span><span> ZEPHYR <small>LODGE · LANQUÍN</small></span></a>
-    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#about">Nosotros</a><a href="#stay">Hospedaje</a><a href="#experience">Experiencias</a><a href="#gallery">Galería</a><a class="nav-book" href="#booking">Reservar <span>↗</span></a>
+    <a class="header-book" href="#booking">Reservar</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a href="#about">El lodge</a><a href="#rooms">Habitaciones</a><a href="#experience">Experiencias</a><a href="#dining">Sabores</a><a href="#location">Ubicación</a><a href="#gallery">Galería</a><a class="nav-book" href="#booking">Reservar <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
-      <div class="hero-image"></div><div class="hero-shade"></div>
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <video class="hero-video" muted loop playsinline preload="none" poster="assets/zephyr-hero-poster.webp" aria-hidden="true"><source src="assets/90244589-c227-4edf-964a-3a1baeac2fcf-H.264-1080.mp4" type="video/mp4"></video>
+      <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow light">LANQUÍN · ALTA VERAPAZ · GUATEMALA</p>
-        <h1>Find your<br><em>wild.</em></h1>
-        <p class="hero-copy">Un refugio entre las montañas, donde la aventura se encuentra con la calma.</p>
-        <a class="button button-light" href="#booking">Descubre Zephyr <span>↗</span></a>
+        <h1>Respira<br><em>montaña.</em></h1>
+        <p class="hero-copy">Un lodge en las montañas de Lanquín para descansar, conectar y vivir Guatemala de cerca.</p>
+        <a class="button button-light" href="#about">Conoce Zephyr <span>↓</span></a>
       </div>
-      <div class="hero-bottom"><span>15°34' N — 89°58' W</span><span>SCROLL TO EXPLORE ↓</span></div>
-      <div class="hero-side">STAY CLOSE TO NATURE</div>
+      <div class="hero-bottom"><span>15°34' N — 89°58' W</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
+      <div class="hero-side">CERCA DE LA NATURALEZA</div>
     </section>
 
     <section class="intro section-pad" id="about">
-      <div class="intro-label"><span class="eyebrow">01 / EL REFUGIO</span><span class="line"></span></div>
+      <div class="intro-label"><span class="eyebrow">01 / EL LODGE</span><span class="line"></span></div>
       <div class="intro-grid">
-        <h2>Donde la naturaleza<br>marca <em>el ritmo.</em></h2>
-        <div class="intro-text"><p>En el corazón de Lanquín, Zephyr Lodge es un lugar para bajar el ritmo, respirar profundo y descubrir la belleza de Alta Verapaz.</p><p>Despierta con vistas verdes, comparte historias al atardecer y encuentra tu propia forma de aventura.</p><a class="text-link" href="#experience">CONOCE EL LUGAR <span>↗</span></a></div>
+        <h2>Jungla, montaña<br>y <em>buena energía.</em></h2>
+        <div class="intro-text"><p>En las montañas de Lanquín, Zephyr Lodge combina vistas abiertas, agua fresca y espacios para disfrutar a tu propio ritmo.</p><p>Ven por la aventura de Alta Verapaz; quédate por los atardeceres, la piscina y la buena compañía.</p><a class="text-link" href="#experience">DESCUBRE EL LODGE <span>↗</span></a></div>
       </div>
-      <div class="intro-photo"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85" alt="Bosque tropical con luz natural" loading="lazy"><span>01 — BREATHE IN</span></div>
+      <div class="intro-photo"><img src="assets/kdovzcfhdv6fhr0zp9yg.webp" alt="Terraza de Zephyr Lodge rodeada de vegetación y montañas" loading="lazy"><span>01 — RESPIRA Y DISFRUTA</span></div>
+    </section>
+
+    <section class="signature section-pad" aria-label="Lo que encontrarás en Zephyr Lodge">
+      <div class="signature-heading"><span class="eyebrow">02 / EL ESPÍRITU ZEPHYR</span><h2>Aventura, calma<br><em>y conexión.</em></h2></div>
+      <div class="signature-grid">
+        <article><span class="signature-icon" aria-hidden="true">≈</span><h3>Agua fresca</h3><p>Un chapuzón en la piscina después de explorar.</p></article>
+        <article><span class="signature-icon" aria-hidden="true">✳</span><h3>Vistas abiertas</h3><p>Montañas verdes alrededor, día y noche.</p></article>
+        <article><span class="signature-icon" aria-hidden="true">⌂</span><h3>Espacios para compartir</h3><p>Un lugar para encontrarse y bajar el ritmo.</p></article>
+        <article><span class="signature-icon" aria-hidden="true">↗</span><h3>Base para explorar</h3><p>Lanquín y Alta Verapaz, al alcance de tu viaje.</p></article>
+      </div>
     </section>
 
     <section class="stay section-pad" id="stay">
-      <div class="section-heading"><div><span class="eyebrow">02 / TU ESTANCIA</span><h2>Un lugar para<br><em>quedarte.</em></h2></div><p>Espacios pensados para descansar después de un día explorando los paisajes de Guatemala.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">03 / TU ESTANCIA</span><h2>Quédate un<br><em>rato más.</em></h2></div><p>Encuentra tu rincón favorito: chapuzón en la piscina, descanso en la terraza o una noche entre amigos.</p></div>
       <div class="stay-grid">
-        <article class="stay-card stay-large"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85" alt="Habitación acogedora" loading="lazy"><div class="stay-info"><span>01 — PRIVACIDAD</span><h3>Private rooms</h3><a href="https://zephyrlodgelanquin.com/" target="_blank" rel="noopener">DESCUBRIR <b>↗</b></a></div></article>
-        <article class="stay-card"><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85" alt="Interior de habitación cómoda" loading="lazy"><div class="stay-info"><span>02 — CONFORT</span><h3>Deluxe rooms</h3><a href="https://zephyrlodgelanquin.com/" target="_blank" rel="noopener">DESCUBRIR <b>↗</b></a></div></article>
-        <article class="stay-card"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1000&q=85" alt="Alojamiento compartido tipo dormitorio" loading="lazy"><div class="stay-info"><span>03 — COMUNIDAD</span><h3>Dorm rooms</h3><a href="https://zephyrlodgelanquin.com/" target="_blank" rel="noopener">DESCUBRIR <b>↗</b></a></div></article>
+        <article class="stay-card stay-large"><img src="assets/rv8kdf84mfvyfoztewc5.webp" alt="Piscina de Zephyr Lodge vista desde arriba" loading="lazy"><div class="stay-info"><span>01 — REFRESCANTE</span><h3>Días de piscina</h3><a href="#booking">PLANEA TU ESTADÍA <b>↗</b></a></div></article>
+        <article class="stay-card"><img src="assets/62f9b852.webp" alt="Terraza con piscina y vista a las montañas" loading="lazy"><div class="stay-info"><span>02 — VISTAS</span><h3>Vistas de montaña</h3><a href="#booking">PLANEA TU ESTADÍA <b>↗</b></a></div></article>
+        <article class="stay-card"><img src="assets/9b00ddf0.webp" alt="Piscina iluminada por la noche" loading="lazy"><div class="stay-info"><span>03 — AL ATARDECER</span><h3>Al caer la noche</h3><a href="#booking">PLANEA TU ESTADÍA <b>↗</b></a></div></article>
+      </div>
+    </section>
+
+    <section class="rooms section-pad" id="rooms">
+      <div class="section-heading"><div><span class="eyebrow">04 / HABITACIONES</span><h2>Elige dónde<br><em>despertar.</em></h2></div><p>Desde camas compartidas para viajeros hasta un cuarto privado: todas con la montaña cerca y el río a la vista.</p></div>
+      <div class="rooms-grid">
+        <article class="room-card">
+          <div class="room-photo"><img src="assets/habitaciones/privada.jpg" alt="Habitación privada con dos camas individuales, repisas con plantas y ventanas" loading="lazy"><span class="room-tag">Privada</span></div>
+          <div class="room-body"><h3>Habitación privada</h3><p>Dos camas individuales, repisas con plantas y ventanas hacia el verde. Para descansar a tu ritmo después de explorar.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20la%20habitaci%C3%B3n%20privada" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
+        </article>
+        <article class="room-card">
+          <div class="room-photo"><img src="assets/habitaciones/dormitorio-vista.jpg" alt="Dormitorio con ventanal de piso a techo frente a las montañas y el río" loading="lazy"><span class="room-tag">Con vista</span></div>
+          <div class="room-body"><h3>Dormitorio con vista</h3><p>Un ventanal de lado a lado frente a las montañas y el río. Despierta con el valle entero enfrente.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20el%20dormitorio%20con%20vista" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
+        </article>
+        <article class="room-card">
+          <div class="room-photo"><img src="assets/habitaciones/cabana.jpg" alt="Cabaña de madera con techo de palma y terraza entre la vegetación" loading="lazy"><span class="room-tag">Cabaña</span></div>
+          <div class="room-body"><h3>Cabañas de madera</h3><p>Madera, techo de palma y una terraza entre la vegetación. La experiencia más selvática del lodge.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20las%20caba%C3%B1as" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
+        </article>
+        <article class="room-card">
+          <div class="room-photo"><img src="assets/habitaciones/compartido.jpg" alt="Dormitorio compartido con camas, litera y ventana hacia el bosque" loading="lazy"><span class="room-tag">Compartido</span></div>
+          <div class="room-body"><h3>Dormitorios compartidos</h3><p>Camas y literas con ventanas al bosque. Ideal para mochileros y grupos que viajan juntos.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20los%20dormitorios%20compartidos" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
+        </article>
+      </div>
+      <div class="rooms-info">
+        <div class="rooms-includes">
+          <span class="eyebrow">TODAS LAS ESTANCIAS INCLUYEN</span>
+          <ul>
+            <li>Alberca al aire libre y jacuzzi</li>
+            <li>Bar junto a la alberca</li>
+            <li>Wifi gratis en áreas comunes</li>
+            <li>Limpieza diaria</li>
+            <li>Casilleros y caja de seguridad</li>
+            <li>Dispensador de agua</li>
+            <li>Estacionamiento gratis</li>
+            <li>Ayuda para reservar tours</li>
+          </ul>
+        </div>
+        <dl class="rooms-policies">
+          <div><dt>Check-in</dt><dd>15:00 – 22:00</dd></div>
+          <div><dt>Check-out</dt><dd>Antes de las 11:00</dd></div>
+          <div><dt>Recepción</dt><dd>07:00 – 22:00</dd></div>
+          <div><dt>Alberca</dt><dd>08:00 – 20:00</dd></div>
+          <div><dt>Edad</dt><dd>Solo mayores de 18</dd></div>
+          <div><dt>Mascotas</dt><dd>No se aceptan</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="experience" id="experience">
-      <div class="experience-image"></div><div class="experience-content"><span class="eyebrow light">03 / EXPLORA ALTA VERAPAZ</span><h2>La aventura<br>está <em>ahí fuera.</em></h2><p>Ríos turquesa, senderos entre vegetación exuberante y rincones que parecen de otro mundo. Haz de Zephyr tu punto de partida para explorar Lanquín y sus alrededores.</p><a class="button button-light" href="https://zephyrlodgelanquin.com/" target="_blank" rel="noopener">Planifica tu visita <span>↗</span></a></div>
+      <div class="experience-image"></div><div class="experience-content"><span class="eyebrow light">05 / SAL A EXPLORAR</span><h2>Alta Verapaz<br>te espera <em>afuera.</em></h2><p>Ríos turquesa, senderos entre vegetación exuberante y rincones que parecen de otro mundo. Haz de Zephyr tu punto de partida para explorar Lanquín y sus alrededores.</p><a class="button button-light" href="#booking">Planea tu visita <span>↓</span></a></div>
+    </section>
+
+    <section class="dining section-pad" id="dining">
+      <div class="dining-copy"><span class="eyebrow">06 / MOMENTOS PARA COMPARTIR</span><h2>Buena mesa.<br><em>Buena gente.</em></h2><p>Los mejores viajes también se recuerdan alrededor de la mesa. En Zephyr, los espacios comunes invitan a compartir una comida, una charla y el plan de mañana.</p><a class="text-link" href="https://wa.me/50246460909" target="_blank" rel="noopener">PREGUNTA POR LOS SERVICIOS <span>↗</span></a></div>
+      <div class="dining-photos"><img src="assets/k13z8mq95bisnrspnbkq.webp" alt="Espacio común de Zephyr Lodge" loading="lazy"><img src="assets/h4uvxadsfchtdsebukbv.webp" alt="Huéspedes compartiendo en el lodge" loading="lazy"></div>
+    </section>
+
+    <section class="location section-pad" id="location">
+      <div class="location-image"><img src="assets/a632188f.avif" alt="Vista de las montañas desde Zephyr Lodge" loading="lazy"></div>
+      <div class="location-copy"><span class="eyebrow">07 / NUESTRA UBICACIÓN</span><h2>Ven por el<br><em>camino verde.</em></h2><p>Nos encuentras en Barrio Esquipulas, Lanquín, Alta Verapaz. Usa el lodge como base para conocer la región y sus paisajes.</p><a class="text-link" href="https://maps.google.com/?q=Zephyr+Lodge+Lanquin+Guatemala" target="_blank" rel="noopener">CÓMO LLEGAR <span>↗</span></a></div>
     </section>
 
     <section class="gallery section-pad" id="gallery">
-      <div class="section-heading"><div><span class="eyebrow">04 / MOMENTOS</span><h2>Un poco de<br><em>vida silvestre.</em></h2></div><p>Pequeños momentos, grandes recuerdos. La naturaleza siempre tiene algo que mostrar.</p></div>
+      <div class="section-heading"><div><span class="eyebrow">08 / MOMENTOS</span><h2>Así se vive<br><em>Zephyr Lodge.</em></h2></div><p>Vistas de montaña, tardes junto a la piscina y buenos momentos para compartir.</p></div>
       <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85" alt="Fauna en un paisaje natural" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Montañas cubiertas de vegetación" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85" alt="Luz del sol entre árboles" loading="lazy">
+        <img src="assets/pamdlbqnlavzpv7dwtyi.webp" alt="Viajeras disfrutando de la piscina del lodge" loading="lazy">
+        <img src="assets/xdtsbdbx4fbxedbaryje.webp" alt="Vista aérea de Zephyr Lodge entre las montañas verdes" loading="lazy">
+        <img src="assets/um6pmxz8u4aq2rnv4s3e.webp" alt="Piscina y pabellón del lodge al atardecer" loading="lazy">
+        <img src="assets/zephyr-hero-poster.webp" alt="Terraza con piscina frente a las montañas de Lanquín" loading="lazy">
+        <img src="assets/lodge-amanecer.jpg" alt="Amanecer con neblina sobre el valle y la alberca del lodge" loading="lazy">
+        <img src="assets/terraza-hamaca.jpg" alt="Terraza de madera con hamaca y vista a la montaña" loading="lazy">
       </div>
     </section>
 
     <section class="reviews section-pad">
-      <span class="eyebrow">05 / VOCES VIAJERAS</span><h2>Los recuerdos<br>hablan <em>por sí solos.</em></h2>
+      <span class="eyebrow">09 / VOCES VIAJERAS</span><h2>Los recuerdos<br>hablan <em>por sí solos.</em></h2>
       <p class="review-note">Consulta opiniones recientes y valoraciones verificadas de otros viajeros.</p>
       <a class="text-link" href="https://www.tripadvisor.com/Search?q=Zephyr%20Lodge%20Lanquin" target="_blank" rel="noopener">VER OPINIONES EN TRIPADVISOR <span>↗</span></a>
     </section>
 
-    <section class="booking" id="booking"><div class="booking-inner"><span class="eyebrow light">TU PRÓXIMA HISTORIA COMIENZA AQUÍ</span><h2>Meet us<br><em>in the wild.</em></h2><p>¿Listo para descubrir Lanquín?</p><a class="button button-light" href="https://wa.me/50246460909" target="_blank" rel="noopener">Consultar disponibilidad <span>↗</span></a></div></section>
+    <section class="booking" id="booking"><div class="booking-inner"><span class="eyebrow light">TU PRÓXIMA HISTORIA COMIENZA AQUÍ</span><h2>Te esperamos<br><em>en la montaña.</em></h2><p>¿Listo para descubrir Lanquín?</p><a class="button button-light" href="https://wa.me/50246460909" target="_blank" rel="noopener">Consultar disponibilidad <span>↗</span></a></div></section>
   </main>
-  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">Z</span><span> ZEPHYR <small>LODGE · LANQUÍN</small></span></a><div><span class="eyebrow">ENCUÉNTRANOS</span><p>Barrio Esquipulas, Lanquín<br>Alta Verapaz, Guatemala</p></div><div><span class="eyebrow">HABLEMOS</span><p><a href="tel:+50246460909">+502 4646 0909</a><br><a href="mailto:zephyrlodgelanquin@gmail.com">zephyrlodgelanquin@gmail.com</a></p></div><div class="footer-bottom"><span>© <span id="year"></span> ZEPHYR LODGE</span><a href="#top">VOLVER ARRIBA ↑</a><span>MADE FOR THE WILD.</span></div></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">Z</span><span> ZEPHYR <small>LODGE · LANQUÍN</small></span></a><div><span class="eyebrow">ENCUÉNTRANOS</span><p>Barrio Esquipulas, Lanquín<br>Alta Verapaz, Guatemala</p></div><div><span class="eyebrow">HABLEMOS</span><p><a href="tel:+50246460909">+502 4646 0909</a><br><a href="mailto:zephyrlodgelanquin@gmail.com">zephyrlodgelanquin@gmail.com</a></p></div><div class="footer-bottom"><span>© <span id="year"></span> ZEPHYR LODGE</span><a href="#top">VOLVER ARRIBA ↑</a><span>HECHO EN LANQUÍN.</span></div></footer>
   <script src="js/main.js"></script>
 </body>
 </html>

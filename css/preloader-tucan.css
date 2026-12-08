@@ -1,0 +1,435 @@
+/* =========================================================
+   Preloader: tucán pico iris dibujado a mano
+   Todo va con prefijo "zt-" para no chocar con el resto del sitio.
+   ========================================================= */
+
+html.zt-loading,
+html.zt-loading body {
+  overflow: hidden;
+}
+
+.preloader.zt {
+  --zt-forest: #0e2a1e;
+  --zt-night: #08180f;
+  --zt-pine-far: #24563a;
+  --zt-pine: #2f6c46;
+  --zt-hill: #2c634a;
+  --zt-lime: #8fd14f;
+  --zt-sun: #ffc93c;
+  --zt-orange: #f26b1d;
+  --zt-magenta: #d6336c;
+  --zt-turq: #0a86b8;
+  --zt-cream: #fff8ec;
+  --zt-chalk: #f4ecd2;
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 0;
+  font-size: 15px;
+  letter-spacing: normal;
+  color: var(--zt-cream);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(11, 138, 62, .35), transparent 60%),
+    radial-gradient(circle at 50% 40%, #12402a, var(--zt-forest) 55%, var(--zt-night));
+  transition: opacity .7s ease, visibility .7s;
+}
+
+.preloader.zt.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.zt-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.zt-card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
+
+.preloader.zt.hidden .zt-card {
+  transform: translateY(-14px) scale(1.03);
+}
+
+/* ---------- Escena ---------- */
+.zt-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 420 / 250;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #113524 0%, #1c4a30 55%, #285c3b 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 201, 60, .18);
+  isolation: isolate;
+}
+
+.zt-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 50px 10px rgba(5, 16, 10, .55);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Sol */
+.zt-sun {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 64px;
+  overflow: visible;
+  filter: url(#zt-sketch) drop-shadow(0 0 12px rgba(255, 201, 60, .55));
+}
+
+.zt-sun__disc  { fill: var(--zt-sun); stroke: var(--zt-chalk); stroke-width: 1.4; }
+.zt-sun__shine { fill: none; stroke: #fff6cf; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
+.zt-sun__rays {
+  fill: none;
+  stroke: var(--zt-sun);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: zt-rays 6s steps(12) infinite;
+}
+
+@keyframes zt-rays {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(45deg) scale(1.08); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+
+/* Capas con parallax a "fotogramas" */
+.zt-layer {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  display: flex;
+  animation: zt-scroll var(--speed, 10s) var(--steps, linear) infinite;
+}
+
+.zt-strip {
+  width: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.zt-layer svg { display: block; flex-shrink: 0; overflow: visible; }
+
+.zt-layer--hills { bottom: 21%; height: 46%; color: var(--zt-hill); opacity: .7; }
+.zt-layer--hills .zt-strip { height: 100%; }
+.zt-layer--hills svg { width: 100%; height: 100%; }
+.zt-layer--far   { bottom: 23%; color: var(--zt-pine-far); opacity: .8; }
+.zt-layer--mid   { bottom: 19%; color: var(--zt-pine); }
+.zt-layer--grass { bottom: 18.5%; color: var(--zt-lime); }
+
+@keyframes zt-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* Suelo con el río */
+.zt-ground {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 20%;
+  background:
+    repeating-linear-gradient(-30deg, rgba(244, 236, 210, .07) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #4d6a27, #2f4318);
+}
+
+.zt-river {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  height: 40%;
+  border-top: 1.5px solid rgba(244, 236, 210, .45);
+  border-bottom: 1.5px solid rgba(244, 236, 210, .3);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='14'><path d='M0 7 Q11 2 22 7 T44 7' fill='none' stroke='%23fff8ec' stroke-opacity='.6' stroke-width='1.3' stroke-linecap='round'/></svg>") 0 50% / 44px 14px repeat-x,
+    linear-gradient(180deg, #0c97c9, #08678f);
+  filter: url(#zt-sketch);
+  animation: zt-river 1.2s steps(12) infinite;
+}
+
+@keyframes zt-river {
+  to { background-position: -44px 50%, 0 0; }
+}
+
+/* Luciérnagas */
+.zt-fireflies span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--zt-sun);
+  box-shadow: 0 0 8px 2px rgba(255, 201, 60, .8);
+  animation: zt-float var(--d, 4s) steps(12) infinite alternate,
+             zt-blink calc(var(--d, 4s) / 2) steps(4) infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes zt-float { to { transform: translate(var(--dx, 10px), var(--dy, -12px)); } }
+@keyframes zt-blink { from { opacity: .15; } to { opacity: 1; } }
+
+/* Hojas */
+.zt-leaves span {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 12px;
+  filter: url(#zt-sketch);
+  animation: zt-fall var(--d, 7s) var(--steps, linear) infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.zt-leaves svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+@keyframes zt-fall {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(calc(var(--sx) * .25 + 10px), 70px) rotate(calc(var(--rot) * .25)); }
+  50%  { transform: translate(calc(var(--sx) * .5 - 8px), 140px) rotate(calc(var(--rot) * .5)); }
+  75%  { transform: translate(calc(var(--sx) * .75 + 10px), 210px) rotate(calc(var(--rot) * .75)); }
+  100% { transform: translate(var(--sx), 280px) rotate(var(--rot)); }
+}
+
+/* Grano de papel */
+.zt-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: zt-grain .5s steps(1) infinite;
+}
+
+@keyframes zt-grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3%, 2%); }
+  50%  { transform: translate(2%, -3%); }
+  75%  { transform: translate(-1%, -2%); }
+}
+
+/* ---------- Tucán ---------- */
+.zt-toucan-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transition: transform 1.3s steps(16);
+}
+
+.zt-toucan-wrap.is-leaving {
+  transform: translate(130%, -40%) rotate(-10deg);
+  transition-timing-function: steps(14);
+  transition-duration: 1s;
+}
+
+.zt-toucan {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 66%;
+  overflow: visible;
+  transform: translateX(-50%);
+  animation: zt-drift 2.4s steps(8) infinite alternate;
+}
+
+@keyframes zt-drift {
+  from { transform: translate(-52%, 0); }
+  to   { transform: translate(-48%, 6px); }
+}
+
+.zt-speed path {
+  fill: none;
+  stroke: var(--zt-chalk);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: .5;
+  filter: url(#zt-sketch);
+  animation: zt-flicker .5s steps(2) infinite;
+}
+.zt-speed path:nth-child(2) { animation-delay: -.17s; }
+.zt-speed path:nth-child(3) { animation-delay: -.33s; }
+
+@keyframes zt-flicker {
+  from { opacity: .15; }
+  to   { opacity: .6; }
+}
+
+.zt-fills, .zt-hatch, .zt-lines { filter: url(#zt-sketch); }
+.zt-ghost { filter: url(#zt-sketch-ghost); opacity: .35; }
+
+.zt-ln {
+  fill: none;
+  stroke: var(--zt-chalk);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zt-ln--thin { stroke-width: 1.1; opacity: .85; }
+.zt-dot { fill: var(--zt-chalk); }
+
+.zt-far .zt-ln    { stroke-opacity: .45; }
+.zt-far .zt-ghost { opacity: .15; }
+
+.zt-frame,
+.zt-eyelid { visibility: hidden; }
+.zt-frame.is-on,
+.zt-eyelid.is-on { visibility: visible; }
+
+/* Se dibuja trazo a trazo al aparecer */
+.zt-toucan.is-drawing .zt-ln {
+  stroke-dasharray: 1;
+  animation: zt-draw .7s cubic-bezier(.5, 0, .3, 1) both;
+  animation-delay: calc(var(--i, 0) * 16ms);
+}
+.zt-toucan.is-drawing .zt-fl,
+.zt-toucan.is-drawing .zt-hatch,
+.zt-toucan.is-drawing .zt-dot {
+  animation: zt-fade-in .4s steps(3) both;
+  animation-delay: .8s;
+}
+
+@keyframes zt-draw    { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes zt-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Marca y progreso ---------- */
+.zt-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zt-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: "Titan One", "Arial Black", sans-serif;
+  font-size: 22px;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+
+.zt-logo {
+  width: 42px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.zt-brand small {
+  display: block;
+  margin-top: 4px;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--zt-sun);
+}
+
+.zt-bar {
+  height: 12px;
+  background: #143322;
+  border: 1.5px solid rgba(244, 236, 210, .6);
+  border-radius: 10px 14px 9px 13px / 7px 5px 8px 6px;
+  box-shadow: -1.5px 1px 0 -0.5px rgba(244, 236, 210, .25);
+  overflow: hidden;
+  animation: zt-wobble .5s steps(1) infinite;
+}
+
+@keyframes zt-wobble {
+  0%   { border-radius: 10px 14px 9px 13px / 7px 5px 8px 6px; }
+  33%  { border-radius: 13px 9px 12px 10px / 5px 8px 6px 7px; }
+  66%  { border-radius: 9px 12px 14px 9px / 8px 6px 5px 8px; }
+}
+
+/* Barra con los colores del pico */
+.zt-bar-fill {
+  height: 100%;
+  width: 0%;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .18) 0 4px, transparent 4px 9px),
+    linear-gradient(90deg, var(--zt-lime), var(--zt-sun) 45%, var(--zt-orange) 75%, var(--zt-magenta));
+}
+
+.zt-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.zt-label { color: var(--zt-cream); }
+.zt-pct   { color: var(--zt-lime); font-variant-numeric: tabular-nums; }
+
+.zt-dots::after {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  text-align: left;
+  animation: zt-dots 1.2s steps(1) infinite;
+}
+
+@keyframes zt-dots {
+  0%   { content: ""; }
+  25%  { content: "."; }
+  50%  { content: ".."; }
+  75%  { content: "..."; }
+}
+
+.preloader.zt.is-done .zt-label { color: var(--zt-sun); }
+.preloader.zt.is-done .zt-dots::after { animation: none; content: ""; }
+
+@media (max-width: 420px) {
+  .zt-brand { font-size: 19px; }
+}
+
+/* Mantiene la escena completa visible en móviles compactos y en horizontal. */
+@media (max-height: 520px) {
+  .preloader.zt { padding-block: 12px; }
+  .zt-card { width: min(360px, 100%); gap: 10px; }
+  .zt-scene { border-radius: 16px; }
+  .zt-info { gap: 8px; }
+  .zt-brand { gap: 8px; font-size: 18px; }
+  .zt-logo { width: 34px; height: 28px; }
+  .zt-brand small { margin-top: 3px; font-size: 8px; letter-spacing: .14em; }
+  .zt-bar { height: 10px; }
+  .zt-meta { font-size: 9px; letter-spacing: .12em; }
+}
+
+@media (max-height: 380px) {
+  .preloader.zt { padding-block: 10px; }
+  .zt-card { width: min(320px, 100%); gap: 8px; }
+}
+
+@media (max-width: 360px) {
+  .preloader.zt { padding-inline: 12px; }
+  .zt-meta { font-size: 8px; letter-spacing: .1em; }
+}
+
+/* El sitio acorta todas las animaciones con movimiento reducido; aquí las quitamos del todo */
+@media (prefers-reduced-motion: reduce) {
+  .preloader.zt *,
+  .preloader.zt *::before,
+  .preloader.zt *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

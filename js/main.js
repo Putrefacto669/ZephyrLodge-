@@ -1,4 +1,3 @@
-const preloader = document.querySelector('.preloader');
 const heroVideo = document.querySelector('.hero-video');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -14,12 +13,7 @@ function syncHeroVideo() {
 syncHeroVideo();
 reducedMotion.addEventListener('change', syncHeroVideo);
 
-window.addEventListener('load', () => {
-  window.setTimeout(() => preloader?.classList.add('hidden'), 350);
-});
-
-// Respaldo: si alguna imagen o fuente tarda, no bloquear la página más de 2.5 s
-window.setTimeout(() => preloader?.classList.add('hidden'), 2500);
+// El preloader (tucán) lo maneja js/preloader-tucan.js
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');

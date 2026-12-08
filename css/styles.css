@@ -565,7 +565,7 @@ a {
 }
 
 .experience-image {
-  background: url("../assets/xdtsbdbx4fbxedbaryje.webp") center 52% / cover;
+  background: url("../assets/WhatsApp%20Image%202026-12-07%20at%209.15.21%20PM.jpeg") center 55% / cover;
 }
 
 .experience:after {
@@ -748,6 +748,83 @@ a {
 
 .footer .eyebrow {
   color: var(--sage);
+}
+
+.footer-map {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+}
+
+.footer-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.footer-map-heading a {
+  color: var(--cream);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.footer-map iframe {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: 12px;
+  filter: saturate(0.82);
+}
+
+.footer-contact p a {
+  text-decoration: underline;
+  text-decoration-color: #ffffff55;
+  text-underline-offset: 3px;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #ffffff3d;
+  border-radius: 7px;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.social-links a:hover {
+  background: #ffffff16;
+  border-color: var(--sun);
+  transform: translateY(-2px);
+}
+
+.social-links svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.social-links a:nth-child(2) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.social-links .social-dot {
+  fill: currentColor;
+  stroke: none;
 }
 
 .footer-bottom {
@@ -1055,6 +1132,16 @@ a {
     gap: 15px;
     flex-wrap: wrap;
     font-size: 9px;
+  }
+
+  .footer-map iframe {
+    height: 230px;
+  }
+
+  .footer-map-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .hero-side {
@@ -1410,6 +1497,32 @@ h1 em {
 
 .footer a:hover {
   color: var(--sun);
+}
+
+/* Logotipo oficial de Zephyr River Lodge */
+.brand-logo {
+  display: block;
+  width: 64px;
+  height: 52px;
+  object-fit: contain;
+  background: #fff8ec;
+  border-radius: 6px;
+}
+
+.brand .brand-logo {
+  width: 62px;
+  height: 48px;
+  flex: 0 0 auto;
+}
+
+.preloader .brand-logo {
+  width: 74px;
+  height: 62px;
+}
+
+.footer-brand .brand-logo {
+  width: 72px;
+  height: 58px;
 }
 
 /* Ubicación y galería comparten fondo: menos hueco entre ellas */

@@ -794,8 +794,8 @@ a {
 .social-links a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
+  gap: 7px;
+  padding: 7px 9px;
   border: 1px solid #ffffff3d;
   border-radius: 7px;
   color: var(--cream);
@@ -811,8 +811,9 @@ a {
 }
 
 .social-links svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
   fill: currentColor;
 }
 
@@ -1502,27 +1503,35 @@ h1 em {
 /* Logotipo oficial de Zephyr River Lodge */
 .brand-logo {
   display: block;
-  width: 64px;
-  height: 52px;
+  width: 42px;
+  height: 34px;
+  max-width: 42px;
+  max-height: 34px;
   object-fit: contain;
+  flex: 0 0 auto;
   background: #fff8ec;
   border-radius: 6px;
 }
 
-.brand .brand-logo {
-  width: 62px;
-  height: 48px;
-  flex: 0 0 auto;
+.site-header .brand .brand-logo {
+  width: 42px;
+  height: 34px;
+  max-width: 42px;
+  max-height: 34px;
 }
 
 .preloader .brand-logo {
-  width: 74px;
-  height: 62px;
+  width: 48px;
+  height: 40px;
+  max-width: 48px;
+  max-height: 40px;
 }
 
 .footer-brand .brand-logo {
-  width: 72px;
-  height: 58px;
+  width: 46px;
+  height: 38px;
+  max-width: 46px;
+  max-height: 38px;
 }
 
 /* Ubicación y galería comparten fondo: menos hueco entre ellas */

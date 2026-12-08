@@ -5,7 +5,8 @@ Landing page responsive para Zephyr Lodge, Lanquín, Alta Verapaz, Guatemala. Co
 ## Estructura
 - `index.html`: contenido y estructura.
 - `css/styles.css`: diseño responsive, paleta y animaciones.
-- `js/main.js`: menú móvil, preloader y animaciones al desplazarse.
+- `js/main.js`: menú móvil y animaciones al desplazarse.
+- `css/preloader-tucan.css` y `js/preloader-tucan.js`: pantalla de carga con un tucán pico iris dibujado a mano. Sigue la carga real de la página; los tiempos mínimo y máximo están al inicio del JS (`MIN_FIRST_VISIT`, `MIN_REPEAT_VISIT`, `MAX_WAIT`).
 
 ## Ejecutar
 Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático. Para GitHub Pages, configura Pages para desplegar desde la rama principal y la raíz.

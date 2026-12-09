@@ -62,9 +62,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=4">
   <link rel="stylesheet" href="css/preloader-tucan.css?v=1">
+  <link rel="stylesheet" href="css/scrapbook.css?v=1">
   <noscript><style>.preloader.zt { display: none; }</style></noscript>
 </head>
 <body>
@@ -173,20 +174,21 @@
 
     <section class="rooms section-pad" id="rooms">
       <div class="section-heading"><div><span class="eyebrow">04 / HABITACIONES</span><h2>Elige dónde<br><em>despertar.</em></h2></div><p>Desde camas compartidas para viajeros hasta un cuarto privado: todas con la montaña cerca y el río a la vista.</p></div>
+      <div class="scrapbook" data-scrapbook></div>
       <div class="rooms-grid">
-        <article class="room-card">
+        <article class="room-card" data-precio="">
           <div class="room-photo"><img src="assets/habitaciones/privada.webp" alt="Habitación privada con dos camas individuales, repisas con plantas y ventanas" loading="lazy"><span class="room-tag">Privada</span></div>
           <div class="room-body"><h3>Habitación privada</h3><p>Dos camas individuales, repisas con plantas y ventanas hacia el verde. Para descansar a tu ritmo después de explorar.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20la%20habitaci%C3%B3n%20privada" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
         </article>
-        <article class="room-card">
+        <article class="room-card" data-precio="">
           <div class="room-photo"><img src="assets/habitaciones/dormitorio-vista.webp" alt="Dormitorio con ventanal de piso a techo frente a las montañas y el río" loading="lazy"><span class="room-tag">Con vista</span></div>
           <div class="room-body"><h3>Dormitorio con vista</h3><p>Un ventanal de lado a lado frente a las montañas y el río. Despierta con el valle entero enfrente.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20el%20dormitorio%20con%20vista" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
         </article>
-        <article class="room-card">
+        <article class="room-card" data-precio="">
           <div class="room-photo"><img src="assets/habitaciones/cabana.webp" alt="Cabaña de madera con techo de palma y terraza entre la vegetación" loading="lazy"><span class="room-tag">Cabaña</span></div>
           <div class="room-body"><h3>Cabañas de madera</h3><p>Madera, techo de palma y una terraza entre la vegetación. La experiencia más selvática del lodge.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20las%20caba%C3%B1as" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
         </article>
-        <article class="room-card">
+        <article class="room-card" data-precio="">
           <div class="room-photo"><img src="assets/habitaciones/compartido.webp" alt="Dormitorio compartido con camas, litera y ventana hacia el bosque" loading="lazy"><span class="room-tag">Compartido</span></div>
           <div class="room-body"><h3>Dormitorios compartidos</h3><p>Camas y literas con ventanas al bosque. Ideal para mochileros y grupos que viajan juntos.</p><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20los%20dormitorios%20compartidos" target="_blank" rel="noopener">CONSULTAR <span>↗</span></a></div>
         </article>
@@ -263,5 +265,6 @@
     <div class="footer-bottom"><span>© <span id="year"></span> ZEPHYR RIVER LODGE</span><a href="#top">VOLVER ARRIBA ↑</a><span>HECHO EN LANQUÍN.</span></div>
   </footer>
   <script src="js/main.js?v=2"></script>
+  <script src="js/scrapbook.js?v=1"></script>
 </body>
 </html>

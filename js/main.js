@@ -1,17 +1,24 @@
 const heroVideo = document.querySelector('.hero-video');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// En pantallas pequeñas se queda la imagen fija: el video pesa varios MB.
+const wideScreen = window.matchMedia('(min-width: 769px)');
+const saveData = navigator.connection?.saveData === true;
 
 function syncHeroVideo() {
   if (!heroVideo) return;
-  if (!reducedMotion.matches) {
+  if (!reducedMotion.matches && wideScreen.matches && !saveData) {
     heroVideo.play().catch(() => {});
   } else {
     heroVideo.pause();
   }
 }
 
-syncHeroVideo();
+// Se espera a que la página termine de cargar para que el video
+// no compita con las imágenes ni retrase el preloader.
+if (document.readyState === 'complete') syncHeroVideo();
+else window.addEventListener('load', syncHeroVideo, { once: true });
 reducedMotion.addEventListener('change', syncHeroVideo);
+wideScreen.addEventListener('change', syncHeroVideo);
 
 // El preloader (tucán) lo maneja js/preloader-tucan.js
 

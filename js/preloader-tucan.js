@@ -14,9 +14,9 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Tiempos (ms)
-  const MIN_FIRST_VISIT = 2000; // deja ver al tucán dibujarse y volar la primera vez
-  const MIN_REPEAT_VISIT = 600; // recargas dentro de la misma sesión
-  const MAX_WAIT = 7000;        // nunca bloquear la página más que esto
+  const MIN_FIRST_VISIT = 1200; // deja ver al tucán dibujarse y volar la primera vez
+  const MIN_REPEAT_VISIT = 400; // recargas dentro de la misma sesión
+  const MAX_WAIT = 3500;        // nunca bloquear la página más que esto
 
   let seen = false;
   try {
@@ -302,24 +302,35 @@
 
   let assets = [];
   let fontsReady = !document.fonts;
-  let loaded = document.readyState === 'complete';
+  // "loaded" = HTML listo + imagen de portada lista. No se espera al evento
+  // "load" completo para que el video u otros recursos pesados no retrasen la entrada.
+  let domReady = document.readyState !== 'loading';
+  let heroReady = false;
+  let loaded = false;
   let progress = 0;
   let finished = false;
+
+  const updateLoaded = () => { loaded = domReady && heroReady; };
+
+  const heroImg = new Image();
+  heroImg.onload = heroImg.onerror = () => { heroReady = true; updateLoaded(); };
+  heroImg.src = 'assets/zephyr-hero-poster.webp';
 
   const collectAssets = () => {
     // Las imágenes "lazy" no se cargan hasta hacer scroll: no se esperan.
     assets = [...document.images].filter((img) => img.loading !== 'lazy' && !root.contains(img));
+    domReady = true;
+    updateLoaded();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', collectAssets);
   else collectAssets();
 
   document.fonts?.ready.then(() => { fontsReady = true; });
-  window.addEventListener('load', () => { loaded = true; });
 
   function targetFor(elapsed) {
     const done = assets.length ? assets.filter((img) => img.complete).length / assets.length : 0;
     let t = done * 70 + (fontsReady ? 10 : 0) + (loaded ? 20 : 0);
-    t = Math.max(t, Math.min(80, (elapsed / 3500) * 80)); // que nunca parezca atascada
+    t = Math.max(t, Math.min(80, (elapsed / MAX_WAIT) * 80)); // que nunca parezca atascada
     t = Math.min(t, 92, (elapsed / Math.max(minTime, 1)) * 100);
     return t;
   }

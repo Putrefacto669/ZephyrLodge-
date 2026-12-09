@@ -324,9 +324,9 @@ html.zt-loading body {
 }
 
 .zt-logo {
-  width: 42px;
-  height: 34px;
-  object-fit: contain;
+  height: 40px;
+  width: auto;
+  aspect-ratio: 65 / 40;
   border-radius: 6px;
 }
 
@@ -408,7 +408,7 @@ html.zt-loading body {
   .zt-scene { border-radius: 16px; }
   .zt-info { gap: 8px; }
   .zt-brand { gap: 8px; font-size: 18px; }
-  .zt-logo { width: 34px; height: 28px; }
+  .zt-logo { height: 32px; }
   .zt-brand small { margin-top: 3px; font-size: 8px; letter-spacing: .14em; }
   .zt-bar { height: 10px; }
   .zt-meta { font-size: 9px; letter-spacing: .12em; }

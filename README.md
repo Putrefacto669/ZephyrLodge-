@@ -21,8 +21,8 @@ La página cuenta una historia en dos actos: **The Quiet** (serif, lino y verde)
 Sirve la carpeta con cualquier servidor estático, por ejemplo `python -m http.server 5517`. En GitHub Pages, despliega desde la raíz de la rama principal.
 
 ## Antes de publicar
-- Confirmar la capacidad de cada habitación (dice "Capacidad por confirmar").
-- Reemplazar las dos tarjetas reservadas por reseñas reales, con nombre, país y permiso.
+- Confirmar la capacidad de cada habitación (el aviso está oculto en `index.html`, marcado con OCULTO).
+- Agregar dos reseñas reales en las tarjetas marcadas con OCULTO, con nombre, país y permiso.
 - Confirmar la hora de salida: el sitio dice 11:00 y Hostelworld 12:00.
 - Pedir permiso a las personas reconocibles en la foto del bar.
 - El patrón de `assets/texturas/` es original y no reproduce textiles q'eqchi'. Lo ideal es encargar uno a tejedoras de la zona y darles crédito.

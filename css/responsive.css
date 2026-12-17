@@ -2,7 +2,7 @@
 @media(max-width:1024px){
   .calma h2{grid-column:1/-1}.calma-ventana{grid-column:1/9}.calma-texto{grid-column:1/8;margin-top:44px;padding:0}.calma-hamaca{grid-column:9/13;margin-top:-60px}
   .nota-a{grid-column:1/7;margin-top:-50px}.nota-b{grid-column:1/6}.nota-c{grid-column:7/13;margin-top:34px}.revista-accion{margin-top:34px;grid-column:1/-1}
-  .t-nota{grid-column:1/8}.t-calma{grid-column:8/13}.v1{grid-column:8/13;margin:0}.t-noche{grid-column:1/8}.v2{grid-column:8/13}
+  .t-nota{grid-column:1/8}.t-calma{grid-column:8/13}.v1{grid-column:8/13;margin:0}.t-noche{grid-column:8/13}.v2{grid-column:8/13}
   .barra,.barra nav{gap:18px}
   .reserva{grid-template-columns:1.3fr 1fr 1fr}.reserva .btn{grid-column:1/-1}
 }

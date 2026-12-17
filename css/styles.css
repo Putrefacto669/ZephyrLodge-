@@ -156,8 +156,8 @@ html:lang(es) .noche h2{font-size:clamp(70px,15vw,300px)}html:lang(es) .noche h2
 .tarjetas{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}.tarjetas article{padding:clamp(22px,2.6vw,38px)}
 .cifra{font:300 clamp(76px,9vw,150px)/.85 var(--serif);letter-spacing:-.05em;margin-bottom:20px;font-variant-numeric:lining-nums}
 .t-nota{grid-column:1/6;grid-row:1/3;background:var(--pino);color:var(--lino);min-height:430px;display:flex;flex-direction:column;align-items:flex-start}.t-nota .cifra{font-size:clamp(130px,17vw,270px);margin-bottom:auto}.t-nota .enlace{margin-top:12px}
-.t-calma{grid-column:6/9;background:var(--arena)}.vacia{border:2px dashed var(--musgo)}.v1{grid-column:9/13;margin-top:60px}
-.t-noche{grid-column:6/10;background:var(--terracota);color:var(--crema);font-size:20px;font-weight:600}.t-noche .cifra{font-family:var(--black);font-weight:400}.v2{grid-column:10/13}.vacia p+p{font-size:15px}
+.t-calma{grid-column:6/12;background:var(--arena)}.vacia{border:2px dashed var(--musgo)}.v1{grid-column:9/13;margin-top:60px}
+.t-noche{grid-column:6/13;background:var(--terracota);color:var(--crema);font-size:20px;font-weight:600}.t-noche .cifra{font-family:var(--black);font-weight:400}.v2{grid-column:10/13}.vacia p+p{font-size:15px}
 
 /* 09 Your Next Story */
 .final{background:var(--pino);color:var(--lino)}

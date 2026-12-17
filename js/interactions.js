@@ -1,4 +1,4 @@
-/* Diario de habitaciones y comparador día / noche */
+/* Diario de habitaciones: lo gobiernan las filas, las flechas, la esquina y el dedo */
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)'), angosto = matchMedia('(max-width: 820px)');
@@ -6,7 +6,7 @@
   /* Libreta: en escritorio giran la ficha que sale y la foto que entra, unidas por el lomo.
      En móvil gira la página completa. */
   const seccion = $('.habitaciones'), libro = $('.libro'), cuartos = $$('.cuarto', libro);
-  const pestanas = $$('.pestanas button'), esquina = $('.esquina'), pasos = $$('.pasar button');
+  const pestanas = $$('.filas button'), esquina = $('.esquina'), pasos = $$('.pasar button');
   let actual = 0, giro = null;
 
   function indicar(n) {
@@ -71,7 +71,13 @@
     return este;
   }
 
-  pestanas.forEach((p, i) => p.addEventListener('click', () => girar(i)));
+  /* Cada fila de "Elegí tu cama" abre su hoja y acerca la libreta si quedó fuera de la pantalla */
+  const libreta = $('.libreta');
+  pestanas.forEach((p, i) => p.addEventListener('click', () => {
+    girar(i);
+    const r = libreta.getBoundingClientRect();
+    if (r.top > innerHeight * .45 || r.bottom < 200) libreta.scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth', block: 'start' });
+  }));
   pasos.forEach(p => p.addEventListener('click', () => girar(actual + Number(p.dataset.paso))));
   esquina.addEventListener('click', () => girar(actual + 1));
   seccion.addEventListener('keydown', e => {
@@ -108,13 +114,5 @@
   angosto.addEventListener('change', () => giro?.cerrar(true));
   pintar();
 
-  /* Día / noche: un control deslizante nativo, también usable con teclado */
-  const reloj = $('.reloj'), control = $('input', reloj);
-  const comparar = () => {
-    reloj.style.setProperty('--x', control.value + '%');
-    control.setAttribute('aria-valuetext', `${control.value}% ${document.documentElement.lang === 'en' ? 'day' : 'día'}`);
-  };
-  document.addEventListener('idioma', () => { indicar(actual); comparar(); });
-  control.addEventListener('input', comparar);
-  comparar();
+  document.addEventListener('idioma', () => indicar(actual));
 })();

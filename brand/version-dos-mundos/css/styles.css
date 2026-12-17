@@ -1,0 +1,188 @@
+/* Zephyr River Lodge: dos mundos.
+   Acto I (calma): Fraunces, lino y verde. Acto II (noche): Archivo Black, terracota y marigold.
+   El movimiento vive en animations.css; tableta y móvil, en responsive.css.
+   El tamaño del logo de portada se cambia en --logo. */
+:root{--pino:#283b30;--musgo:#63745a;--lino:#eee6d7;--arena:#d9c9ac;--tierra:#754c38;
+  --night:#211e20;--terracota:#ad5039;--marigold:#e3ad50;--teal:#397c78;--crema:#f4e9d6;
+  --serif:"Fraunces",Georgia,serif;--black:"Archivo Black","Arial Black",sans-serif;--cond:"Archivo","Arial Narrow",sans-serif;
+  --sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",Consolas,monospace;--mano:"La Belle Aurore",cursive;
+  --m:clamp(20px,5vw,80px);--viento:cubic-bezier(.22,.8,.24,1);--golpe:cubic-bezier(.7,0,.15,1);
+  --logo:clamp(116px,13vw,180px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;background:var(--lino)}
+body{margin:0;font:400 17px/1.6 var(--sans);color:var(--night);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:350;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+em{font-style:italic;font-weight:300}a{color:inherit}button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;box-shadow:0 0 0 3px var(--night)}
+.mono{font:400 14px/1.5 var(--mono)}.grande{font:350 clamp(23px,2.3vw,32px)/1.3 var(--serif);text-wrap:pretty}
+.btn{display:inline-block;background:var(--pino);color:var(--lino);padding:12px 22px;font-weight:600;text-decoration:none;text-align:center;transition:background .25s,color .25s}
+.btn:hover{background:var(--tierra)}
+.enlace{display:inline-block;padding:8px 0;font-weight:600;text-decoration:none;border-bottom:2px solid;transition:padding .3s var(--viento)}.enlace:hover{padding-right:16px}
+.saltar{position:absolute;z-index:90;left:12px;top:-90px;background:var(--night);color:#fff;padding:12px 18px}.saltar:focus{top:12px}
+.escena{position:relative;overflow:hidden}
+
+/* Barra: el logo despierta a color en el segundo acto */
+.barra{position:fixed;z-index:60;inset:0 0 auto;display:flex;align-items:center;gap:26px;height:64px;padding:0 var(--m);color:var(--pino);background:var(--lino);transition:background .5s,color .5s}
+.barra nav{display:flex;gap:26px;margin-left:auto}
+.barra nav a{padding:8px 0;text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.barra nav a:hover,.barra nav [aria-current]{background-size:100% 2px}
+.barra-logo{display:grid}.barra-logo img{grid-area:1/1;width:72px;transition:opacity .5s}.l-noche{opacity:0}
+html[data-acto=noche] .barra{background:var(--night);color:var(--crema)}
+html[data-acto=noche] .l-noche{opacity:1}html[data-acto=noche] .l-calma{opacity:0}
+html[data-acto=noche] .barra .btn{background:var(--marigold);color:var(--night)}html[data-acto=noche] .barra .btn:hover{background:var(--crema)}
+.barra.arriba{background:transparent;color:var(--lino)}.barra.arriba .barra-logo{visibility:hidden}.barra.arriba .btn{background:var(--lino);color:var(--pino)}
+.abrir{display:none}
+.idiomas{display:flex}.idiomas button{min-width:36px;height:44px;padding:0 6px;font-weight:500;text-underline-offset:6px;text-decoration-thickness:2px}
+.idiomas [aria-pressed=true]{font-weight:600;text-decoration-line:underline}.idiomas button:hover{text-decoration-line:underline}
+
+/* 01 The Arrival */
+/* Hora de Guatemala (js/hora.js): cada momento tiñe los fondos claros y encuadra su foto */
+html[data-hora=amanecer]{--lino:#f2e3da;--arena:#e0c7b3}
+html[data-hora=tarde]{--lino:#f4dfc1;--arena:#deba8c}
+html[data-hora=noche]{--lino:#dce3e3;--arena:#b4c2c3}
+html[data-hora=dia] .llegada-foto img{object-position:50% 78%}html[data-hora=tarde] .llegada-foto img{object-position:50% 30%}html[data-hora=noche] .llegada-foto img{object-position:50% 45%}
+.llegada-hora{position:absolute;left:var(--m);top:calc(38px + var(--logo)*.69);padding:4px 9px;background:var(--pino)}
+.llegada{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--pino);color:var(--lino)}
+.llegada-foto{position:absolute;inset:0}
+.llegada-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 92%;filter:saturate(.85) sepia(.1)}
+.llegada-foto:after{content:"";position:absolute;inset:0;background:url(../../../assets/texturas/grano.png),linear-gradient(#1b2a2299,transparent 24%,transparent 45%,#1b2a22b8 96%)}
+.llegada-logo{position:absolute;left:var(--m);top:26px;width:var(--logo)}
+.llegada h1{position:absolute;left:var(--m);right:var(--m);bottom:clamp(92px,13vh,130px);font-size:clamp(60px,min(11.4vw,21vh),190px);line-height:.88;letter-spacing:-.045em}
+.lin{display:block;overflow:hidden;padding:.05em .06em .26em 0;margin-bottom:-.26em}.lin>span{display:inline-block}
+.l2{text-align:right}
+.llegada-sub{position:absolute;left:var(--m);bottom:34px;max-width:34ch}
+.baja{position:absolute;right:var(--m);bottom:26px;display:flex;align-items:flex-end;gap:12px;text-decoration:none;font:400 14px/1.4 var(--mono)}
+.baja svg{width:18px;height:58px;overflow:visible}.baja path{fill:none;stroke:currentColor;stroke-width:3}
+
+/* 02 The Quiet Side */
+.calma{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(110px,15vw,220px) var(--m) clamp(90px,11vw,170px);color:var(--pino);background:var(--lino)}
+.calma h2{grid-column:1/12;font-size:clamp(50px,8.6vw,142px);font-weight:300}
+.calma-ventana{grid-column:1/8;margin:clamp(50px,8vw,120px) 0 0 calc(-1*var(--m))}.calma-ventana img{width:100%;filter:saturate(.8) sepia(.1)}
+.calma-texto{grid-column:8/13;align-self:center;padding-left:clamp(0px,3vw,50px)}.calma-texto p+p{margin-top:24px;max-width:38ch}
+.calma-hamaca{grid-column:8/11;margin-top:clamp(-230px,-15vw,-60px)}.calma-hamaca img{width:100%;aspect-ratio:.78;object-fit:cover;filter:saturate(.8) sepia(.1)}.calma figcaption{padding-top:10px}
+.calma-jardin{grid-column:1/5;margin-top:clamp(60px,8vw,120px);align-self:end}.calma-agua{grid-column:5/13;margin:clamp(60px,8vw,120px) calc(-1*var(--m)) 0 0}.calma-jardin img,.calma-agua img{width:100%;filter:saturate(.85) sepia(.08)}
+
+/* Transición 1: la foto doblada */
+.pliegue{background:linear-gradient(var(--lino),var(--arena));color:var(--pino)}
+.pliegue .escena{display:flex;flex-direction:column;justify-content:center;gap:clamp(30px,6vh,64px);padding:90px var(--m) 40px}
+.tiras{display:flex;width:min(100%,calc(56svh*1.5),1000px);aspect-ratio:1.5;margin:0 auto}
+.tiras i{flex:1;background:url(../../../assets/habitaciones/dormitorio-vista.webp) 0 0/300% 100%}.tiras i:nth-child(2){background-position:50% 0}.tiras i:nth-child(3){background-position:100% 0}
+.pliegue h2{font-size:clamp(46px,7.4vw,118px);font-weight:300}
+
+/* 03 The Rooms: diario de viaje */
+.habitaciones{position:relative;background:url(../../../assets/texturas/grano.png),var(--arena);padding:30px var(--m) clamp(80px,9vw,140px)}
+.hab-intro{max-width:1040px;margin:0 auto 46px;color:var(--pino)}
+.libreta{position:relative;max-width:1040px;margin:auto;padding-right:116px}
+.tapa{position:absolute;inset:16px 102px -18px -16px;background:var(--pino);box-shadow:0 30px 50px -24px #211e20aa}
+.libro{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;row-gap:20px}
+.hoja{background:#f8f3e9;padding:38px;min-height:560px;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cuarto{display:contents}
+.foto{position:relative;grid-column:1;box-shadow:inset -26px 0 26px -24px #211e2055}
+.foto img{flex:1 1 0;min-height:0;width:calc(100% + 24px);max-width:none;margin:-10px 0 0 -62px;object-fit:cover;border:10px solid #fffdf8;border-bottom-width:34px;box-shadow:0 14px 26px -14px #211e2099;transform:rotate(-2.2deg);transition:transform .6s var(--viento);filter:saturate(.85) sepia(.08)}
+.foto:hover img{transform:rotate(.6deg) scale(1.015)}
+.foto:before{content:"";position:absolute;z-index:1;top:8px;left:34%;width:112px;height:30px;background:#cbb78fd9;transform:rotate(-6deg)}
+.nota,.mano{font:400 28px/1.3 var(--mano);color:var(--tierra)}.nota{padding-top:22px;text-align:right}
+.ficha{grid-column:2;align-items:flex-start;box-shadow:inset 26px 0 26px -24px #211e2055}
+.ficha h3{font-size:clamp(34px,4vw,52px);color:var(--pino)}
+.ficha ul{width:100%;margin:26px 0 18px}.ficha li{padding:9px 0;border-bottom:1px solid #754c3844}
+.pendiente{font:400 14px/1.5 var(--mono);color:var(--tierra);border:1px dashed;padding:5px 10px;margin-bottom:26px}
+.js .hoja{grid-row:1}.js .cuarto:not(.on){visibility:hidden}
+.esquina,.pestanas,.pasar{display:none}
+.js .esquina{display:block;position:absolute;z-index:5;right:0;bottom:0;width:60px;height:60px;padding:0;background:linear-gradient(135deg,#cbb78f,#fffaf0 46%,#a8967b 50%,var(--arena) 52%);transition:width .35s var(--viento),height .35s var(--viento),opacity .15s}
+.esquina:hover,.esquina:focus-visible{width:92px;height:92px}.js .gira .esquina,.js .esquina:disabled{opacity:0;pointer-events:none}
+.js .pestanas{position:absolute;right:0;top:34px;width:140px;display:grid;gap:8px}
+.pestanas button{height:58px;padding:0 6px 0 46px;text-align:left;font-size:15px;font-weight:500;color:var(--crema);transform:translateX(-14px);transition:transform .3s var(--viento)}
+.pestanas button:nth-child(1){background:var(--lino);color:var(--night)}.pestanas button:nth-child(2){background:#56664e}.pestanas button:nth-child(3){background:var(--tierra)}.pestanas button:nth-child(4){background:var(--pino)}
+.pestanas button:hover,.pestanas [aria-current]{transform:none}.pestanas [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.js .pasar{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:38px}
+.pasar button{width:48px;height:48px;font-size:22px}.pasar button:hover{background:#211e201a}.pasar button[aria-disabled=true]{opacity:.35;cursor:default;background:none}.cuenta{min-width:5em;text-align:center}
+
+/* 04 Beyond the Lodge */
+.afuera{background:url(../../../assets/texturas/grano.png),var(--arena);color:var(--crema)}
+.afuera .escena{height:100svh;min-height:560px}
+.afuera-foto{position:absolute;inset:0;background:var(--pino)}.afuera-foto img{width:100%;height:100%;object-fit:cover}
+.afuera-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b2a22c4,transparent 80%)}
+.afuera h2{position:absolute;left:var(--m);top:50%;width:min(86%,9em);font-size:clamp(46px,7.6vw,122px);font-weight:300;translate:0 -50%}
+.revista{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;background:var(--pino);color:var(--lino);padding:clamp(80px,10vw,150px) var(--m) clamp(90px,11vw,170px)}
+.panorama{grid-column:4/13;margin-right:calc(-1*var(--m));height:clamp(300px,50vw,660px)}.panorama figure{height:100%;overflow:hidden}.panorama div{height:128%;margin-top:-8%}.panorama img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(.94)}
+.revista article{padding-top:22px}.revista h3{font-size:clamp(30px,3.3vw,48px);margin-bottom:14px}.revista article p{max-width:32ch}
+.nota-a{grid-column:1/5;margin-top:-90px;position:relative}.revista .nota-a h3{font-size:clamp(40px,5.6vw,84px)}.nota-b{grid-column:6/9;margin-top:34px}.nota-c{grid-column:10/13;margin-top:92px}
+.revista-accion{grid-column:1/5;margin-top:-30px}
+
+/* 05 The Turning Point: versión quieta. Con movimiento se vuelve una sola escena (animations.css) */
+.giro{background:var(--pino);color:var(--lino)}
+.giro .escena{display:grid}
+.giro-t{font:300 clamp(48px,8.4vw,136px)/1 var(--serif);letter-spacing:-.035em;padding:70px var(--m);text-wrap:balance}
+.giro-dia,.giro-ocaso,.giro-noche{height:70svh}.giro img{width:100%;height:100%;object-fit:cover}
+.giro-no,.noche h2,.c-grito{font-family:var(--black);font-weight:400;text-transform:uppercase;line-height:.82;letter-spacing:-.055em}
+.giro-no{font-size:clamp(70px,20vw,330px);padding:80px var(--m);background:var(--terracota);color:var(--crema)}.giro-no span{display:block}.giro-no span+span{text-align:right}
+.ondas{display:none}
+
+/* 06 The Wild Side */
+.noche{background:var(--terracota);color:var(--crema);overflow:clip}
+.noche h2{font-size:clamp(80px,20.5vw,400px);padding:clamp(60px,9vw,140px) 0 clamp(40px,6vw,90px);white-space:nowrap}
+.noche h2 span{display:block;padding-left:var(--m)}.noche h2 span:nth-child(2){color:var(--marigold);padding-left:23vw}.noche h2 span:nth-child(3){color:var(--night);padding-left:54vw}
+html:lang(es) .noche h2{font-size:clamp(70px,15vw,300px)}html:lang(es) .noche h2 span:nth-child(2){padding-left:32vw}html:lang(es) .noche h2 span:nth-child(3){padding-left:8vw}
+.cinta{position:relative;z-index:3;background:var(--marigold);color:var(--night);overflow:hidden;width:104%;margin-left:-2%;transform:rotate(-1.6deg)}
+.cinta p{display:flex;width:max-content;font:800 clamp(28px,3.6vw,52px)/1 var(--cond);font-stretch:62%;text-transform:uppercase;padding:16px 0}
+.cinta span{white-space:nowrap;padding-right:26px}
+.cinta span:after{content:"";display:inline-block;width:.9em;height:.5em;margin-left:26px;background:linear-gradient(135deg,transparent 50%,var(--terracota) 50%) 0 0/.45em 100%}
+.collage{position:relative;background:var(--night);margin-top:-30px;padding:clamp(110px,13vw,210px) 0 clamp(60px,8vw,120px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.c-bar{grid-column:1/9;grid-row:1}.c-bar figure{background:var(--marigold)}.c-bar img{width:100%;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
+.c-texto{grid-column:8/13;grid-row:1;align-self:end;z-index:2;background:var(--teal);color:#fff;padding:clamp(26px,3.4vw,52px);margin:0 var(--m) -70px 0}
+.c-texto .grande{font:400 clamp(28px,3.2vw,48px)/1.02 var(--black);letter-spacing:-.035em;text-transform:uppercase}.c-texto p+p{margin-top:20px}
+.c-piscina{grid-column:1/5;grid-row:2;margin-top:60px}.c-piscina img{width:100%}
+.c-mesa{grid-column:5/12;grid-row:2;margin-top:130px}.c-mesa img{width:100%;filter:contrast(1.1) saturate(1.15)}
+.c-grito{grid-column:1/-1;grid-row:3;font-size:clamp(54px,12.6vw,220px);line-height:.86;color:var(--marigold);margin-top:-.62em;padding-left:var(--m);z-index:2;max-width:9em}
+.horas{background:var(--night);padding:clamp(40px,6vw,90px) 0 0}
+.horas h3{font:800 clamp(34px,5vw,72px)/1 var(--cond);font-stretch:62%;letter-spacing:-.01em;text-transform:uppercase;padding:0 var(--m) 24px}
+.reloj{--x:50%;position:relative;height:min(82svh,56vw);min-height:400px;overflow:hidden}.reloj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reloj .dia{object-position:50% 72%;clip-path:polygon(0 0,var(--x) 0,calc(var(--x) + 28px) 12.5%,var(--x) 25%,calc(var(--x) + 28px) 37.5%,var(--x) 50%,calc(var(--x) + 28px) 62.5%,var(--x) 75%,calc(var(--x) + 28px) 87.5%,var(--x) 100%,0 100%)}
+.reloj input{position:absolute;z-index:3;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.mango{position:absolute;top:50%;left:var(--x);width:66px;height:66px;margin:-33px 0 0 -19px;background:var(--marigold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.mango:after{content:"↔";position:absolute;inset:0;display:grid;place-items:center;color:var(--night);font-size:24px}
+.reloj input:focus-visible~.mango{background:#fff}
+.reloj b{position:absolute;bottom:20px;font:800 30px/1 var(--cond);font-stretch:62%;text-transform:uppercase;background:var(--night);color:var(--crema);padding:8px 14px;pointer-events:none}.r-dia{left:var(--m)}.r-noche{right:var(--m)}
+
+/* 07 Rooted in Guatemala */
+.raiz{background:var(--crema);color:var(--night);overflow:clip}
+.telar{background:var(--night)}.telar i{display:block;height:clamp(36px,4.6vw,64px);width:160%;margin-left:-30%;background:url(../../../assets/texturas/banda-1.svg) 0 0/auto 100%}
+.telar i:nth-child(2),.telar i:nth-child(6){background-image:url(../../../assets/texturas/banda-3.svg)}.telar i:nth-child(3){background-image:url(../../../assets/texturas/banda-2.svg)}.telar i:nth-child(4){background-image:url(../../../assets/texturas/banda-4.svg)}
+.raiz-cuerpo{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(80px,10vw,150px) var(--m)}
+.raiz h2{grid-column:1/-1}.raiz h2 em{display:block;font-size:clamp(44px,7vw,112px);color:var(--pino)}
+.raiz h2 span{display:block;font:400 clamp(44px,12vw,210px)/.9 var(--black);letter-spacing:-.06em;text-transform:uppercase;color:var(--terracota)}
+.raiz-texto{grid-column:1/-1;margin-top:60px;display:grid;grid-template-columns:1.15fr 1fr;gap:22px clamp(40px,8vw,130px)}.raiz-texto .grande{grid-row:span 2;max-width:18em}.raiz-texto p{max-width:46ch}.credito{font-size:15px}
+.materia{grid-column:1/-1;margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-weight:600}
+.materia li:nth-child(even){margin-top:clamp(24px,4vw,64px)}.materia span{display:block;margin-bottom:12px}.materia img{display:block;width:100%;aspect-ratio:.8;object-fit:cover}
+
+/* 08 Guestbook */
+.visitas{background:var(--lino);color:var(--pino);padding:clamp(70px,9vw,140px) var(--m)}
+.visitas h2{font-size:clamp(48px,7.6vw,120px);font-weight:300;margin-bottom:54px}
+.tarjetas{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}.tarjetas article{padding:clamp(22px,2.6vw,38px)}
+.cifra{font:300 clamp(76px,9vw,150px)/.85 var(--serif);letter-spacing:-.05em;margin-bottom:20px;font-variant-numeric:lining-nums}
+.t-nota{grid-column:1/6;grid-row:1/3;background:var(--pino);color:var(--lino);min-height:430px;display:flex;flex-direction:column;align-items:flex-start}.t-nota .cifra{font-size:clamp(130px,17vw,270px);margin-bottom:auto}.t-nota .enlace{margin-top:12px}
+.t-calma{grid-column:6/12;background:var(--arena)}.vacia{border:2px dashed var(--musgo)}.v1{grid-column:9/13;margin-top:60px}
+.t-noche{grid-column:6/13;background:var(--terracota);color:var(--crema);font-size:20px;font-weight:600}.t-noche .cifra{font-family:var(--black);font-weight:400}.v2{grid-column:10/13}.vacia p+p{font-size:15px}
+
+/* 09 Your Next Story */
+.final{background:var(--pino);color:var(--lino)}
+.diptico{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(88svh,820px);overflow:hidden}.diptico div{overflow:hidden}.diptico img{width:100%;height:100%;object-fit:cover}
+.diptico:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#211e20a6)}
+.diptico h2{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:34px;font-size:clamp(54px,11.2vw,190px);line-height:.86}.diptico h2 em{display:block}
+.diptico h2 span{display:block;text-align:right;font-family:var(--black);font-weight:400;font-size:.86em;letter-spacing:-.06em;text-transform:uppercase}
+.reserva{display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr auto;gap:14px;align-items:end;padding:56px var(--m) 0}.reserva .grande{grid-column:1/-1;max-width:30em;margin-bottom:18px}.reserva label{font-weight:500}
+.reserva input,.reserva select{display:block;width:100%;min-width:0;height:56px;margin-top:6px;padding:0 14px;border:0;border-radius:0;background:var(--lino);color:var(--night);font-size:17px}
+.reserva .btn{height:56px;background:var(--marigold);color:var(--night);white-space:nowrap}.reserva .btn:hover{background:var(--crema)}
+.reserva select{font-family:inherit}.reserva label{min-width:0}
+.claro{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 34px;margin:8px 0 0;padding:0;list-style:none}
+.camino{padding:64px var(--m) 0}.camino h3{font:400 clamp(32px,4vw,56px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:12px}
+.camino ul{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.camino a{display:block;padding:13px 20px;border:1px solid #eee6d780;text-decoration:none;font-weight:500;transition:background .25s,color .25s}.camino a:hover{background:var(--lino);color:var(--pino)}
+.practico{display:grid;grid-template-columns:1fr 1.4fr;gap:40px clamp(40px,8vw,120px);padding:64px var(--m) 80px;align-items:start}
+.practico dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #eee6d73d}.practico dt{font-weight:600}.practico dd{text-align:right}
+summary{padding:10px 0;cursor:pointer;font-weight:600}details{border-bottom:1px solid #eee6d73d}details p{padding:0 0 16px;max-width:60ch}
+footer{background:var(--night);color:var(--crema);display:flex;flex-wrap:wrap;gap:30px 64px;padding:56px var(--m)}footer img{width:150px}footer a{text-underline-offset:4px}
+.cajon{display:none}

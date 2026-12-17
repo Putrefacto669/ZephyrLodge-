@@ -5,8 +5,8 @@
 /* Entrada */
 .mov .llegada-foto img{animation:acercar 14s ease-out both}
 .mov .lin>span{animation:subir 1.5s .35s var(--viento) both}.mov .l2>span{animation-delay:.6s}
-.mov .llegada-logo,.mov .llegada-sub,.mov .baja{animation:aparecer 1.2s 1.2s ease-out backwards}
-.mov .baja path{stroke-dasharray:.45 .55;animation:bajar 2.8s linear infinite}
+.mov .llegada-logo,.mov .llegada-sub{animation:aparecer 1.2s 1.2s ease-out backwards}
+
 @keyframes acercar{from{transform:scale(1.14)}}
 @keyframes subir{from{transform:translateY(112%) rotate(3deg)}}
 @keyframes aparecer{from{opacity:0}}
@@ -49,3 +49,9 @@
 
 .mov .cinta p{animation:correr 46s linear infinite}.cinta:hover p{animation-play-state:paused}
 @keyframes correr{to{transform:translateX(-50%)}}
+
+.mov .calma .marca time,.mov .agua-foto .marca{transition:transform 1.3s var(--viento)}.mov .calma .marca:not(.visto) time,.mov .agua-foto:not(.visto) .marca{transform:translateY(105%)}
+.mov .giro .h18{display:flex;align-items:flex-end;padding-bottom:calc(var(--barra) + 24px);opacity:0}.mov .h21{padding-bottom:calc(var(--barra) + 24px)}
+.mov .llegada-cta{animation:aparecer 1.2s 1.2s ease-out backwards}
+.mov .aviso{animation:aviso .5s var(--viento)}@keyframes aviso{from{transform:translateY(22px)}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important}}

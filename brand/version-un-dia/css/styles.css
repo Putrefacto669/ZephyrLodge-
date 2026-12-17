@@ -1,0 +1,124 @@
+/* Zephyr River Lodge: un día en el borde del agua.
+   Tres temas (día, atardecer, noche) sobre las mismas variables; los elige js/tema.js.
+   Motivo: la línea del horizonte. Todo se para sobre ella: la cabecera, las horas, las fotos, las filas. */
+:root{--fondo:#e3e6e1;--panel:#ccd6d3;--tinta:#0c3336;--suave:#37585a;--acento:#0b7378;--sobre:#fff;--linea:#14a7ab;--sol:#f5a800;--brillo:none;
+  --alto:"Anton",Impact,"Arial Narrow",sans-serif;--sans:"DM Sans",Arial,sans-serif;
+  --m:clamp(20px,3.4vw,64px);--cab:66px;--barra:86px;--agua:cubic-bezier(.2,.75,.2,1)}
+html[data-tema=atardecer]{--fondo:#ffc9ae;--panel:#ffae9b;--tinta:#47102f;--suave:#6a2b45;--acento:#b3224f;--linea:#f2502e;--sol:#fff}
+html[data-tema=noche]{--fondo:#060f2b;--panel:#0e1d4a;--tinta:#e8f0ff;--suave:#a9b9e0;--acento:#37f0dc;--sobre:#05102b;--linea:#37f0dc;--sol:#ff4fa3;--brillo:0 0 14px #37f0dc99;color-scheme:dark}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--cab) + 20px);-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 var(--sans);color:var(--tinta);background:var(--fondo);padding-bottom:var(--barra);transition:background-color .7s,color .7s;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}ul{list-style:none}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+h1,h2,.cifra,.c-tipo,.lanquin-grande{font-family:var(--alto);font-weight:400;text-transform:uppercase;line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.saltar{position:fixed;z-index:99;left:12px;top:-80px;background:var(--acento);color:var(--sobre);padding:12px 18px}.saltar:focus{top:12px}
+.btn{display:inline-block;background:var(--acento);color:var(--sobre);padding:15px 26px;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .25s,color .25s}.btn:hover{background:var(--tinta);color:var(--fondo)}
+.grande{font-size:clamp(22px,1.9vw,30px);line-height:1.34;font-weight:500;text-wrap:pretty}
+
+/* Cabecera: su borde inferior es el horizonte */
+.cabecera{position:sticky;z-index:40;top:0;display:flex;align-items:center;gap:28px;height:var(--cab);padding:0 var(--m);background:var(--fondo);transition:background-color .7s}
+.logo img{width:66px}
+.cabecera nav{display:flex;gap:26px;margin-right:auto}.cabecera nav a{font-weight:600;text-decoration:none;padding:8px 0}.cabecera nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.temas{display:flex;border:2px solid var(--tinta)}.temas button{padding:6px 14px;font-weight:600;font-size:15px;line-height:1.5}.temas [aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
+.idiomas{display:flex;gap:2px}.idiomas button{padding:8px;font-weight:600;font-size:15px}.idiomas [aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.horizonte{position:absolute;inset:auto 0 0;height:3px;background:var(--linea);box-shadow:var(--brillo);transition:background-color .7s;pointer-events:none}
+.sol{--x:0;position:absolute;top:-8px;left:calc(var(--m) + 92px + var(--x)*(100% - 2*var(--m) - 111px));width:19px;height:19px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 3px var(--fondo);transition:background-color .7s}
+.sol b{position:absolute;top:27px;left:50%;translate:-50% 0;font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums;font-style:normal;background:var(--tinta);color:var(--fondo);padding:5px 7px;transition:opacity .3s}.sol.fuera b{opacity:0}
+
+/* Hero: el titular se para en el cielo y se mete al agua */
+.hero-marco{position:relative;aspect-ratio:21/9;overflow:hidden;background:#49686b}
+.hero-marco img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-marco img,.hero-video{transition:filter 1s;filter:brightness(1.42) saturate(1.1)}[data-tema=atardecer] .hero-marco :is(img,video){filter:brightness(1.4)}[data-tema=noche] .hero-marco :is(img,video){filter:brightness(1.75) saturate(.9)}
+.luz{position:absolute;inset:0;opacity:0;transition:opacity 1s;mix-blend-mode:multiply}
+.l-dia{background:linear-gradient(#3fa9c2,#8fd3dc 48%,#d6f7f4 59%,#3fa9ae 78%,#2b9299)}
+.l-atardecer{background:linear-gradient(#f4645a,#ffa06a 45%,#ffd2a8 60%,#f77aa0)}
+.l-noche{background:linear-gradient(#1a2f8c,#4a63cf 50%,#6f9cf0 61%,#3038a8)}
+[data-tema=dia] .l-dia,[data-tema=atardecer] .l-atardecer,[data-tema=noche] .l-noche{opacity:1}
+.hero h1{position:absolute;inset:0;color:#fff;font-size:13.2vw;line-height:1;white-space:nowrap}
+.h1-cielo{position:absolute;left:var(--m);bottom:57%}
+.h1-agua{position:absolute;right:var(--m);bottom:3%;font-size:.8em;transition:color .7s,text-shadow .7s}
+[data-tema=noche] .h1-agua{color:#37f0dc;text-shadow:0 0 34px #37f0dc80}
+.hero-cta{position:absolute;left:var(--m);bottom:8%;font-size:clamp(17px,1.4vw,22px);padding:1em 1.6em;background:#fff;color:#0c3336}.hero-cta:hover{background:#0c3336;color:#fff}
+.hero-pie{display:flex;justify-content:space-between;gap:14px 60px;padding:26px var(--m) 0}.hero-pie p:first-child{max-width:46ch}.ahora{font-weight:600;text-align:right}.ahora button{font-weight:600;text-decoration:underline;padding:4px 0}
+
+/* Un día: la hora y la foto se paran sobre la misma línea; el texto va debajo */
+.dia{padding-top:clamp(70px,8vw,130px)}
+.hora{margin-bottom:clamp(90px,11vw,190px)}
+.suelo{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--m);padding:0 var(--m);border-bottom:3px solid var(--linea);transition:border-color .7s}
+.suelo:after{content:"";position:absolute;inset:auto 0 -3px;height:3px;box-shadow:var(--brillo)}
+.cifra{font-size:clamp(110px,23vw,460px);line-height:.8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cifra time{display:block;margin-bottom:.03em}
+.suelo figure{flex:none;width:44vw;overflow:hidden}.suelo figure img{width:100%;object-fit:cover}
+.h08 figure img{aspect-ratio:1.1}.h10 figure{margin-left:calc(-1*var(--m));width:47vw}.h10 figure img{aspect-ratio:1.4}.h18 figure{width:40vw;margin-right:calc(-1*var(--m))}.h18 figure img{aspect-ratio:.92}
+.texto{display:grid;grid-template-columns:repeat(12,1fr);gap:18px 24px;padding:26px var(--m) 0}
+.texto h2{grid-column:1/6;font-size:clamp(34px,4.4vw,78px)}.texto p,.planes{grid-column:7/12}.texto p:not(.grande),.planes dd{color:var(--suave)}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}.planes dt{font-weight:700}
+.ancha .suelo{display:block;padding:0}.ancha figure{width:100%}.ancha figure img{height:min(80vh,56vw)}
+.h15 figure img{object-position:50% 72%}.h21 figure img{object-position:50% 40%}
+.ancha figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#04131fb8)}
+.ancha .cifra{position:absolute;left:var(--m);bottom:0;color:#fff}
+.mov .suelo figure img{clip-path:inset(100% 0 0);transition:clip-path 1.2s var(--agua)}.mov .suelo.visto figure img{clip-path:inset(0)}
+.mov .ancha figure:after{opacity:0;transition:opacity 1s .4s}.mov .ancha .visto figure:after{opacity:1}
+.mov .ancha .suelo:not(.visto) .cifra{color:var(--tinta)}.ancha .cifra{transition:color .5s}
+
+/* Elegí tu cama */
+.camas{--cols:2.3fr 1.1fr 1.1fr 1.1fr 34px;background:var(--panel);padding:clamp(60px,7vw,120px) var(--m);transition:background-color .7s}
+.camas h2,.galeria h2,.info h2{font-size:clamp(54px,9.4vw,176px)}.camas h2{margin-bottom:clamp(26px,4vw,60px)}
+.cuartos-cabeza,.cuarto summary{display:grid;grid-template-columns:var(--cols);gap:24px;align-items:center}
+.cuartos-cabeza{font-weight:600;font-size:15px;padding-bottom:10px}
+.cuarto{border-top:3px solid var(--linea)}.cuarto:last-child{border-bottom:3px solid var(--linea)}
+.cuarto summary{padding:20px 0}.c-tipo{font-size:clamp(28px,3.1vw,54px)}.c-dato{font-weight:500}.cuarto summary:hover .c-tipo{color:var(--acento)}
+.mas{position:relative;display:block;width:24px;height:24px;justify-self:end}.mas:before,.mas:after{content:"";position:absolute;inset:10.5px 0;background:currentColor;transition:rotate .35s var(--agua)}.mas:after{rotate:90deg}[open]>summary .mas:after,.abierta .reserva-abrir .mas:after{rotate:0deg}
+.cuarto-abierto{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,70px);align-items:end;padding:6px 0 34px}.cuarto-abierto img{width:100%;height:min(62vh,38vw);object-fit:cover}
+.cuarto-abierto li{padding:10px 0;font-size:20px;font-weight:500}.cuarto-abierto .btn{margin-top:20px}
+
+/* Galería: tira horizontal */
+.galeria{padding:clamp(70px,8vw,140px) 0 0}.galeria-cabeza{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--m) clamp(22px,3vw,44px)}
+.flechas{display:flex;gap:8px}.flechas button{width:54px;height:54px;font-size:24px;border:2px solid var(--tinta)}.flechas button:hover{background:var(--tinta);color:var(--fondo)}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);padding:0 var(--m);border-bottom:3px solid var(--linea);scrollbar-width:none;overscroll-behavior-x:contain}.tira::-webkit-scrollbar{display:none}
+.tira li{flex:none;scroll-snap-align:start}.tira img{height:min(66vh,620px);width:auto;max-width:86vw;object-fit:cover}
+.tira:focus-visible{outline-offset:-3px}
+
+/* Lanquín e información */
+.lanquin{display:grid;grid-template-columns:2fr 1fr;gap:30px 80px;align-items:end;padding:clamp(70px,9vw,150px) var(--m)}.lanquin-grande{font-size:clamp(38px,5.4vw,100px)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,60px) clamp(40px,7vw,120px);align-items:start;padding:clamp(50px,6vw,100px) var(--m);border-top:3px solid var(--linea)}.info h2{grid-column:1/-1}
+.datos div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--tinta) 28%,transparent)}.datos dt{font-weight:700}.datos dd{text-align:right}
+.preguntas details{border-bottom:1px solid color-mix(in srgb,var(--tinta) 28%,transparent)}.preguntas summary{display:flex;justify-content:space-between;gap:20px;font-weight:700;padding:13px 0}.preguntas summary:after{content:"+";font-weight:500;font-size:24px;line-height:1.1}.preguntas [open] summary:after{content:"−"}.preguntas p{padding-bottom:18px;max-width:58ch}
+footer{display:flex;flex-wrap:wrap;gap:30px 70px;padding:56px var(--m);background:var(--panel);transition:background-color .7s}footer img{width:140px}
+
+/* Reserva fija */
+.reserva{position:fixed;z-index:50;inset:auto 0 0;background:var(--tinta);color:var(--fondo);border-top:3px solid var(--linea);padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));transition:background-color .7s,color .7s}
+html[data-tema=noche] .reserva{background:#122765;color:#e8f0ff}
+.reserva-abrir{display:none}
+.reserva-campos{display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr auto;gap:14px;align-items:center}
+.reserva label{display:block;min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.reserva input,.reserva select{display:block;width:100%;min-width:0;height:34px;border:0;border-bottom:2px solid currentColor;border-radius:0;background:transparent;font-size:17px;font-weight:500;color-scheme:dark}.reserva option{color:#0c3336;background:#fff}
+.reserva .btn{background:var(--linea);color:#05222b;white-space:nowrap;padding:17px 24px}.reserva .btn:hover{background:#fff;color:#05222b}
+.reserva :focus-visible{outline-color:#fff}
+.mov .aviso{animation:aviso .5s var(--agua)}@keyframes aviso{from{transform:translateY(22px)}}
+
+/* iPad vertical */
+@media(max-width:1080px){.cabecera{gap:18px}.cabecera nav{gap:16px}.temas button{padding:6px 10px}.texto p,.planes{grid-column:6/13}}
+
+/* Celular */
+@media(max-width:820px){
+  :root{--cab:58px;--barra:64px}body{font-size:17px}
+  .cabecera{gap:10px}.cabecera nav{display:none}.logo{margin-right:auto}.logo img{width:62px}.temas button{font-size:14px;padding:7px 8px}.idiomas [aria-pressed=true]{display:none}
+  .sol b{top:25px}
+  .hero-marco{aspect-ratio:4/5}.hero h1{font-size:27vw;white-space:normal;line-height:.98}.h1-cielo{left:var(--m);right:var(--m);bottom:auto;top:5%}.h1-agua{font-size:16.8vw;bottom:19%;left:var(--m);right:auto;white-space:nowrap}
+  .hero-cta{bottom:5%;font-size:17px;padding:.95em 1.4em}.hero-pie{display:block}.ahora{text-align:left;margin-top:14px}
+  .dia{padding-top:70px}.suelo{display:flex;flex-direction:column;align-items:flex-start;gap:26px}.suelo figure{order:-1}
+  .cifra{font-size:37vw}.h08 figure,.h18 figure{width:calc(100% + var(--m));margin:0}.h10 figure{width:calc(100% + var(--m))}
+  .ancha figure img{height:118vw}.h15 figure img{object-position:47% 60%}.h21 figure img{object-position:40% 50%}
+  .texto{display:block}.texto h2{font-size:11.4vw;margin-bottom:12px}.texto p+p{margin-top:14px}.planes{margin-top:22px}
+  .camas h2,.galeria h2,.info h2{font-size:17vw}
+  .cuartos-cabeza{display:none}.cuarto summary{grid-template-columns:1fr 1fr 24px;gap:6px 14px}.c-tipo{grid-column:1/3;font-size:8.6vw}.cuarto .mas{grid-column:3;grid-row:1}.c-dato:before{content:attr(data-col);display:block;font-size:14px;font-weight:600;color:var(--suave)}.c-dato{grid-column:auto}.c-dato:nth-of-type(4){grid-column:1/3}
+  .cuarto-abierto{display:block}.cuarto-abierto img{height:auto;aspect-ratio:1.15}.cuarto-abierto ul{margin-top:12px}.cuarto-abierto li{padding:5px 0;font-size:18px}
+  .flechas{display:none}.tira img{height:100vw;max-width:84vw}
+  .lanquin,.info{display:block}.lanquin-grande{font-size:11vw;margin-bottom:20px}.info h2{margin-bottom:20px}.datos{margin-bottom:34px}footer{display:block}footer p{margin-top:22px}
+  .reserva{padding:0}.reserva-abrir{display:flex;width:100%;align-items:center;justify-content:space-between;height:60px;padding:0 var(--m);font-weight:700;font-size:18px}
+  .reserva-campos{display:none;grid-template-columns:1fr 1fr;gap:18px 16px;padding:8px var(--m) calc(20px + env(safe-area-inset-bottom))}.abierta .reserva-campos{display:grid}.reserva input,.reserva select{height:42px}.reserva .btn{grid-column:1/-1;text-align:center}
+}
+@media(max-width:350px){.temas button{padding:7px 5px;font-size:13px}.logo img{width:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition:none!important;animation:none!important}}

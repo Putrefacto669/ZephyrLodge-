@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/lodge-amanecer.webp" fetchpriority="high">
+<script src="js/hora.js?v=54"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wdth,wght@62,800&family=DM+Mono&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..500&family=La+Belle+Aurore&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=26">
-<link rel="stylesheet" href="css/animations.css?v=26">
-<link rel="stylesheet" href="css/responsive.css?v=26">
+<link rel="stylesheet" href="css/styles.css?v=54">
+<link rel="stylesheet" href="css/animations.css?v=54">
+<link rel="stylesheet" href="css/responsive.css?v=54">
 <script>(d=>{d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('mov')})(document.documentElement)</script>
 <script type="application/ld+json">
   {
@@ -73,9 +73,11 @@
 
 <header class="barra arriba">
   <a class="barra-logo" href="#inicio" aria-label="Zephyr River Lodge, inicio"><img class="l-calma" src="assets/logo-una-tinta.webp" width="420" height="290" alt=""><img class="l-noche" src="assets/logo-zephyr.webp" width="760" height="524" alt=""></a>
-  <nav aria-label="Principal"><a href="#calma">La calma</a><a href="#habitaciones">Habitaciones</a><a href="#noche">La noche</a><a href="#raiz">Guatemala</a></nav>
+  <nav aria-label="Principal"><a href="#calma">El día</a><a href="#noche">La noche</a><a href="#habitaciones">Camas</a><a href="#galeria">Galería</a><a href="#info">Info</a></nav>
+  <div class="temas" role="group" aria-label="Luz de la página"><button type="button" value="dia">Día</button><button type="button" value="tarde">Atardecer</button><button type="button" value="noche">Noche</button></div>
   <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" value="es" lang="es" aria-label="Español">ES</button><button type="button" value="en" lang="en" aria-label="English">EN</button></div>
-  <a class="btn" href="#reservar">Reservar</a><button type="button" class="abrir" aria-haspopup="dialog">Menú</button>
+  <button type="button" class="abrir" aria-haspopup="dialog">Menú</button>
+  <div class="horizonte" aria-hidden="true"><i class="sol"><b></b></i></div>
 </header>
 
 <main id="contenido">
@@ -84,80 +86,59 @@
 
 <!-- 01 The Arrival -->
 <section class="llegada" id="inicio" data-acto="calma">
-  <div class="llegada-foto"><img src="assets/lodge-amanecer.webp" width="900" height="750" alt="Neblina del amanecer sobre el valle, con la piscina y el pabellón de palma del lodge" fetchpriority="high"></div>
+  <div class="llegada-foto"><img width="1200" height="1000" alt="Neblina del amanecer sobre el valle, con la piscina y el pabellón de palma del lodge" fetchpriority="high"><script>zephyrFoto()</script><noscript><img src="assets/lodge-amanecer.webp" srcset="assets/lodge-amanecer.webp 1200w, assets/lodge-amanecer-1800.webp 1800w, assets/lodge-amanecer-2400.webp 2400w" sizes="(max-width:820px) 160vw, 100vw" width="1200" height="1000" alt="Neblina del amanecer sobre el valle, con la piscina y el pabellón de palma del lodge" fetchpriority="high"></noscript></div>
+  <!-- VIDEO DE DRONE: guardalo en assets y escribí su ruta en data-src. Sin audio y menos de 6 MB. Se ve solo con la luz de día; la foto es su poster. -->
+  <video class="llegada-video" data-src="" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
   <img class="llegada-logo" src="assets/logo-zephyr.webp" width="760" height="524" alt="Zephyr River Lodge">
+  <div class="llegada-hora"><p class="mono"><span class="ahora"></span></p><div class="temas" role="group" aria-label="Luz de la página"><button type="button" value="dia">Día</button><button type="button" value="tarde">Atardecer</button><button type="button" value="noche">Noche</button></div><button type="button" class="volver" hidden>Volver a la hora real</button></div>
   <h1 lang="en"><span class="lin l1"><span>Stay a little.</span></span> <span class="lin l2"><span><em>Feel a lot.</em></span></span></h1>
-  <p class="llegada-sub">Lanquín, Alta Verapaz. Un lodge con dos formas de quedarse.</p>
-  <a class="baja" href="#calma"><svg viewBox="0 0 24 90" aria-hidden="true"><path d="M12 0C2 15 22 30 12 45S2 75 12 90" pathLength="1"/></svg><span>Baja despacio</span></a>
+  <p class="llegada-sub">Lanquín, Alta Verapaz. Un día entero, con su calma y su noche.</p>
+  <a class="btn llegada-cta" data-reservar href="#reserva">Reservá tu cama</a>
 </section>
 
 <!-- 02 The Quiet Side -->
 <section class="calma" id="calma" data-acto="calma" aria-labelledby="t-calma">
+  <p class="marca "><time datetime="08:00">08:00</time></p>
   <h2 id="t-calma" class="palabras" lang="en">Some places ask you to <em>slow down.</em></h2>
   <div class="calma-ventana"><figure class="vela"><img src="assets/a632188f.avif" width="1200" height="1012" alt="Ventana de marcos negros con vista a techos de palma y montañas" loading="lazy"></figure></div>
-  <div class="calma-texto"><p class="grande">La niebla se queda en el valle hasta que le da la gana. Tú también puedes.</p>
+  <div class="calma-texto"><h3>Café con vista</h3><p class="grande">La niebla se queda en el valle hasta que le da la gana. Vos también podés.</p>
     <p>Zephyr está en Barrio Esquipulas, a 400 metros del centro de Lanquín. Hay una terraza de madera, una hamaca y montañas al otro lado de la ventana.</p></div>
-  <figure class="calma-hamaca centro" data-deriva="-70"><img src="assets/terraza-hamaca.webp" width="700" height="934" alt="Terraza de madera con hamaca entre los árboles" loading="lazy"><figcaption class="mono">La terraza</figcaption></figure>
-</section>
-
-<!-- Transición 1: la fotografía se despliega como un papel doblado -->
-<section class="pliegue" data-acto="calma" aria-labelledby="t-hab"><div class="escena">
-  <div class="tiras" role="img" aria-label="Dormitorio con ventanal frente a las montañas"><i></i><i></i><i></i></div>
-  <h2 id="t-hab" lang="en">Four ways to <em>wake up.</em></h2>
-</div></section>
-
-<!-- 03 The Rooms -->
-<section class="habitaciones" id="habitaciones" data-acto="calma" aria-label="Habitaciones">
-  <p class="hab-intro grande">Un diario de viaje con los cuatro cuartos. Pasa la hoja.</p>
-  <div class="libreta"><div class="tapa" aria-hidden="true"></div>
-    <div class="libro">
-      <article class="cuarto" data-nombre="Dormitorios compartidos">
-        <div class="hoja foto"><img src="assets/habitaciones/compartido.webp" width="900" height="675" alt="Dormitorio compartido con camas, litera y ventana hacia el bosque" draggable="false"><p class="nota">la ventana da al bosque</p></div>
-        <div class="hoja ficha"><h3>Dormitorios compartidos</h3><ul><li>Camas y literas</li><li>Ventanas al bosque</li><li>Wifi gratis</li><li>Casillero</li></ul><!-- OCULTO hasta tener el dato: <p class="pendiente">Capacidad por confirmar con el lodge</p> --><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20los%20dormitorios%20compartidos">Consultar por WhatsApp</a></div>
-      </article>
-      <article class="cuarto" data-nombre="Dormitorio con vista">
-        <div class="hoja foto"><img src="assets/habitaciones/dormitorio-vista.webp" width="900" height="600" alt="Dormitorio con ventanal frente a las montañas" draggable="false"><p class="nota">despertar mirando el valle</p></div>
-        <div class="hoja ficha"><h3>Dormitorio con vista</h3><ul><li>Ventanal de lado a lado</li><li>Vista a las montañas y al río</li><li>Wifi gratis</li><li>Casillero</li></ul><!-- OCULTO hasta tener el dato: <p class="pendiente">Capacidad por confirmar con el lodge</p> --><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20el%20dormitorio%20con%20vista">Consultar por WhatsApp</a></div>
-      </article>
-      <article class="cuarto" data-nombre="Habitación privada">
-        <div class="hoja foto"><img src="assets/habitaciones/privada.webp" width="900" height="675" alt="Habitación privada con dos camas y plantas" draggable="false"><p class="nota">descansar a tu ritmo</p></div>
-        <div class="hoja ficha"><h3>Habitación privada</h3><ul><li>Dos camas</li><li>Plantas y ventanas al verde</li><li>Wifi gratis</li><li>Casillero</li></ul><!-- OCULTO hasta tener el dato: <p class="pendiente">Capacidad por confirmar con el lodge</p> --><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20la%20habitaci%C3%B3n%20privada">Consultar por WhatsApp</a></div>
-      </article>
-      <article class="cuarto" data-nombre="Cabañas de madera">
-        <div class="hoja foto"><img src="assets/habitaciones/cabana.webp" width="700" height="934" alt="Cabaña de madera con techo de palma" draggable="false"><p class="nota">entre la vegetación</p></div>
-        <div class="hoja ficha"><h3>Cabañas de madera</h3><ul><li>Madera y techo de palma</li><li>Terraza entre la vegetación</li><li>Wifi gratis</li><li>Casillero</li></ul><!-- OCULTO hasta tener el dato: <p class="pendiente">Capacidad por confirmar con el lodge</p> --><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20las%20caba%C3%B1as">Consultar por WhatsApp</a></div>
-      </article>
-      <button type="button" class="esquina" aria-label="Pasar a la siguiente habitación"></button>
-    </div>
-    <div class="pestanas" role="group" aria-label="Elegir habitación"><button type="button">Compartido</button><button type="button">Con vista</button><button type="button">Privada</button><button type="button">Cabaña</button></div>
-  </div>
-  <div class="pasar"><button type="button" data-paso="-1" aria-label="Habitación anterior">←</button><span class="cuenta" aria-live="polite"></span><button type="button" data-paso="1" aria-label="Habitación siguiente">→</button></div>
-
+  <figure class="calma-hamaca centro" data-deriva="-70"><img src="assets/terraza-hamaca.webp" width="1200" height="1600" alt="Terraza de madera con hamaca entre los árboles" loading="lazy"><figcaption class="mono">La terraza</figcaption></figure>
 </section>
 
 <!-- Transición 2 + 04 Beyond the Lodge: el papel se abre y aparece el río -->
 <section class="afuera" id="afuera" data-acto="calma" aria-labelledby="t-afuera"><div class="escena">
-  <div class="afuera-foto"><img src="assets/semuc-champey.webp" width="900" height="591" alt="Pozas y cascadas de Semuc Champey entre la selva" loading="lazy"></div>
+  <div class="afuera-foto"><img src="assets/semuc-champey.webp" width="1078" height="707" alt="Pozas y cascadas de Semuc Champey entre la selva" loading="lazy"></div>
+  <p class="marca "><time datetime="10:00">10:00</time></p>
   <h2 id="t-afuera" lang="en">Somewhere between <em>adventure</em> and <em>stillness.</em></h2>
 </div></section>
 <section class="revista" data-acto="calma" aria-label="Alrededores">
-  <div class="panorama"><figure class="abre-h"><div data-deriva="60"><img src="assets/xdtsbdbx4fbxedbaryje.webp" width="1024" height="1024" alt="Vista aérea del lodge entre montañas verdes" loading="lazy"></div></figure></div>
+  <div class="panorama"><figure class="abre-h"><div data-deriva="60"><img src="assets/xdtsbdbx4fbxedbaryje.webp" srcset="assets/xdtsbdbx4fbxedbaryje.webp 1200w, assets/xdtsbdbx4fbxedbaryje-2400.webp 2400w" sizes="(max-width:820px) 90vw, 75vw" width="1200" height="1200" alt="Vista aérea del lodge entre montañas verdes" loading="lazy"></div></figure></div>
   <article class="nota-a"><h3>Semuc Champey</h3><p>Pozas turquesa sobre un puente natural de piedra caliza. Es el plan de un día completo.</p></article>
   <article class="nota-b"><h3>Grutas de Lanquín</h3><p>Cuevas que se recorren por dentro. Al atardecer, los murciélagos salen a trabajar.</p></article>
   <article class="nota-c"><h3>Tubing en el río</h3><p>Una llanta, la corriente y la selva a los lados. Medio día, sin remar mucho.</p></article>
   <p class="revista-accion"><a class="enlace" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20tours" target="_blank" rel="noopener">Preguntar por los tours</a></p>
 </section>
 
+<!-- 15:00 La piscina -->
+<section class="agua" id="agua" data-acto="calma" aria-labelledby="t-agua">
+  <div class="agua-foto"><img src="assets/piscina-tarde.webp" srcset="assets/piscina-tarde.webp 1200w, assets/piscina-tarde-2400.webp 2400w" sizes="(max-width:820px) 170vw, 100vw" width="1200" height="870" alt="La piscina con el bar adentro, bajo el pabellón de palma, frente a las montañas" loading="lazy"><p class="marca "><time datetime="15:00">15:00</time></p></div>
+  <div class="agua-cuerpo"><h2 id="t-agua">Piscina y <em>swim-up bar</em></h2>
+    <div class="agua-texto"><p class="grande">El agua termina donde empiezan las montañas. El bar está adentro de la piscina.</p><p>Pedís algo sin salirte del agua. La piscina abre de 8:00 a 20:00.</p></div>
+    <div class="agua-gente" data-deriva="-40"><figure class="centro"><img src="assets/pamdlbqnlavzpv7dwtyi.webp" width="1024" height="768" alt="Viajeros con bebidas en el borde de la piscina" loading="lazy"></figure></div></div>
+</section>
+
 <!-- ============ 05 THE TURNING POINT ============ -->
 <section class="giro" id="giro" data-acto="calma" aria-label="El cambio"><div class="escena">
-  <div class="giro-dia"><img src="assets/lodge-amanecer.webp" width="900" height="750" alt="" loading="lazy"></div>
-  <div class="giro-ocaso"><img src="assets/um6pmxz8u4aq2rnv4s3e.webp" width="1024" height="1015" alt="El mismo pabellón de palma al atardecer" loading="lazy"></div>
+  <div class="giro-dia"><img src="assets/lodge-amanecer.webp" srcset="assets/lodge-amanecer.webp 1200w, assets/lodge-amanecer-1800.webp 1800w, assets/lodge-amanecer-2400.webp 2400w" sizes="(max-width:820px) 160vw, 100vw" width="1200" height="1000" alt="" loading="lazy"></div>
+  <div class="giro-ocaso"><img src="assets/um6pmxz8u4aq2rnv4s3e.webp" srcset="assets/um6pmxz8u4aq2rnv4s3e.webp 1200w, assets/um6pmxz8u4aq2rnv4s3e-2400.webp 2400w" sizes="100vw" width="1200" height="1189" alt="El mismo pabellón de palma al atardecer" loading="lazy"></div>
   <div class="giro-sombra"></div>
   <p class="giro-t g1" lang="en">Take the quiet.</p>
   <p class="giro-t g2" lang="en"><em>Keep the feeling.</em></p>
+  <p class="marca h18"><time datetime="18:00">18:00</time></p>
   <p class="giro-t g3" lang="en">But there's another side to this story...</p>
   <svg class="ondas" aria-hidden="true"></svg>
-  <div class="giro-noche"><img src="assets/9b00ddf0.webp" width="1200" height="800" alt="La piscina y el pabellón iluminados de noche" loading="lazy"></div>
+  <div class="giro-noche"><img src="assets/9b00ddf0.webp" srcset="assets/9b00ddf0.webp 1200w, assets/9b00ddf0-2400.webp 2400w" sizes="100vw" width="1200" height="800" alt="La piscina y el pabellón iluminados de noche" loading="lazy"><p class="marca h21"><time datetime="21:00">21:00</time></p></div>
   <h2 class="giro-no" lang="en"><span>Not so</span> <span>quiet.</span></h2>
 </div></section>
 
@@ -168,14 +149,11 @@
   <h2 id="t-noche" lang="en"><span data-cruza="-14">Let the</span> <span data-cruza="16">night</span> <span data-cruza="-9">in.</span></h2>
   <div class="cinta" aria-hidden="true"><p><span>Bar junto a la piscina</span><span>Mesas largas</span><span>Solo mayores de 18</span><span>Viajeros de todos lados</span><span>Bar junto a la piscina</span><span>Mesas largas</span><span>Solo mayores de 18</span><span>Viajeros de todos lados</span><span>Bar junto a la piscina</span><span>Mesas largas</span><span>Solo mayores de 18</span><span>Viajeros de todos lados</span><span>Bar junto a la piscina</span><span>Mesas largas</span><span>Solo mayores de 18</span><span>Viajeros de todos lados</span></p></div>
   <div class="collage">
-    <div class="c-bar" data-deriva="-40"><figure class="corte"><img src="assets/h4uvxadsfchtdsebukbv.webp" width="1024" height="680" alt="Viajeros conversando en la barra del lodge" loading="lazy"></figure></div>
-    <div class="c-texto"><p class="grande">Aquí nadie cena solo, salvo que quiera.</p><p>El bar está junto a la piscina y las mesas son largas. Te sientas con desconocidos y te levantas con planes para mañana.</p></div>
-    <div class="c-mesa" data-deriva="50"><figure class="corte-lado"><img src="assets/k13z8mq95bisnrspnbkq.webp" width="1024" height="683" alt="Área común con mesas largas de madera" loading="lazy"></figure></div>
+    <div class="c-bar" data-deriva="-40"><figure class="corte"><img src="assets/h4uvxadsfchtdsebukbv.webp" srcset="assets/h4uvxadsfchtdsebukbv.webp 1200w, assets/h4uvxadsfchtdsebukbv-2400.webp 2400w" sizes="(max-width:820px) 94vw, 67vw" width="1200" height="797" alt="Viajeros conversando en la barra del lodge" loading="lazy"></figure></div>
+    <div class="c-texto"><p class="grande">Aquí nadie cena solo, salvo que quiera.</p><p>El bar está junto a la piscina y las mesas son largas. Te sentás con desconocidos y te levantás con planes para mañana.</p></div>
+    <div class="c-piscina" data-deriva="-30"><figure class="corte"><img src="assets/bar-noche.webp" width="1100" height="1000" alt="El bar de la piscina de noche, con hamacas arriba" loading="lazy"></figure></div>
+    <div class="c-mesa" data-deriva="50"><figure class="corte-lado"><img src="assets/k13z8mq95bisnrspnbkq.webp" srcset="assets/k13z8mq95bisnrspnbkq.webp 1200w, assets/k13z8mq95bisnrspnbkq-2400.webp 2400w" sizes="(max-width:820px) 80vw, 58vw" width="1200" height="800" alt="Área común con mesas largas de madera" loading="lazy"></figure></div>
     <p class="c-grito" lang="en" data-cruza="10">Make some stories.</p>
-  </div>
-  <div class="horas"><h3>Mismo lugar, otra hora</h3>
-    <div class="reloj"><img src="assets/9b00ddf0.webp" width="1200" height="800" alt="La piscina iluminada de noche" loading="lazy"><img class="dia" src="assets/piscina-dia.webp" width="900" height="490" alt="La piscina de día frente a las montañas" loading="lazy">
-      <input type="range" min="0" max="100" value="50" aria-label="Comparar el día y la noche"><span class="mango" aria-hidden="true"></span><b class="r-dia">Día</b><b class="r-noche">Noche</b></div>
   </div>
 </section>
 
@@ -184,37 +162,88 @@
 <section class="raiz" id="raiz" data-acto="noche" aria-labelledby="t-raiz">
   <div class="telar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="raiz-cuerpo"><h2 id="t-raiz" lang="en"><em>Rooted in</em> <span>Guatemala.</span></h2>
-    <div class="raiz-texto"><p class="grande">Antes del lodge estaban el río, la piedra y la gente que vive aquí.</p><p>Lanquín es territorio q'eqchi', en Alta Verapaz. Pregunta, escucha y compra directo a quien hace las cosas.</p>
+    <div class="raiz-texto"><p class="grande">Antes del lodge estaban el río, la piedra y la gente que vive aquí.</p><p>Lanquín es territorio q'eqchi', en Alta Verapaz. Preguntá, escuchá y comprá directo a quien hace las cosas.</p>
     <p class="credito">El patrón de esta página es original: son sus líneas de viento vueltas escalón. No copia tejidos q'eqchi', porque esos diseños pertenecen a quienes los tejen.</p></div>
-    <ul class="materia"><li><span style="background-image:url(assets/a632188f.avif);background-position:36% 70%;background-size:480%"></span>Palma</li><li><span style="background-image:url(assets/habitaciones/cabana.webp);background-position:62% 52%;background-size:420%"></span>Madera</li><li><span style="background-image:url(assets/semuc-champey.webp);background-position:50% 58%;background-size:460%"></span>Agua</li><li><span style="background-image:url(assets/semuc-champey.webp);background-position:45% 97%;background-size:400%"></span>Piedra caliza</li></ul></div>
+    <ul class="materia"><li><span><img src="assets/detalle-palma.webp" alt="" loading="lazy"></span>Palma</li><li><span><img src="assets/detalle-madera.webp" alt="" loading="lazy"></span>Madera</li><li><span><img src="assets/detalle-rio.webp" alt="" loading="lazy"></span>Agua</li><li><span><img src="assets/detalle-piedra.webp" alt="" loading="lazy"></span>Piedra caliza</li></ul></div>
 </section>
 
-<!-- 08 Guestbook. PENDIENTE: reemplazar las tarjetas .vacia con reseñas reales, con nombre, país y permiso. -->
+<!-- 08 Guestbook. PENDIENTE: sumar reseñas reales, con nombre, país y permiso. -->
 <section class="visitas" id="visitas" data-acto="noche" aria-labelledby="t-vis">
   <h2 id="t-vis" class="palabras" lang="en">They wrote <em>it down.</em></h2>
   <div class="tarjetas">
     <article class="t-nota"><p class="cifra">9.1</p><p>Calificación general en Hostelworld, con 921 reseñas.</p><a class="enlace" href="https://www.hostelworld.com/es/albergues/p/315193/zephyr-lodge/" target="_blank" rel="noopener">Leerlas todas</a></article>
     <article class="t-calma"><p class="cifra">9.5</p><p>Ubicación</p></article>
-    <!-- OCULTO hasta tener la reseña: <article class="vacia v1"><p class="mano">Aquí va una reseña real</p><p>Espacio reservado. Falta el texto, el nombre, el país y el permiso.</p></article> -->
     <article class="t-noche"><p class="cifra">9.3</p><p>Atmósfera</p></article>
-    <!-- OCULTO hasta tener la reseña: <article class="vacia v2"><p class="mano">Y aquí, otra</p><p>Espacio reservado.</p></article> -->
   </div>
+</section>
+
+<!-- Después de la noche, la cama -->
+<!-- Transición 1: la fotografía se despliega como un papel doblado -->
+<section class="pliegue" data-acto="calma" aria-labelledby="t-hab"><div class="escena">
+  <div class="tiras" role="img" aria-label="Dormitorio con ventanal frente a las montañas"><i></i><i></i><i></i></div>
+  <h2 id="t-hab" lang="en">Four ways to <em>wake up.</em></h2>
+</div></section>
+
+<!-- 03 The Rooms -->
+<section class="habitaciones" id="habitaciones" data-acto="calma" aria-label="Habitaciones">
+  <h2 class="elegi">Elegí tu cama</h2>
+  <!-- PENDIENTE del lodge: capacidad, A/C y precio de cada tipo. Cuando estén, se suman como columnas (--cols en css/styles.css). -->
+  <div class="filas" role="group" aria-label="Elegir habitación"><p aria-hidden="true"><span>Tipo</span><span>Camas</span><span>Vista</span><span>Precio</span></p>
+    <button type="button"><span class="f-tipo">Dormitorio compartido</span><span data-col="Camas">Camas y literas</span><span data-col="Vista">Al bosque</span><span data-col="Precio">Según tus fechas</span><i aria-hidden="true">→</i></button>
+    <button type="button"><span class="f-tipo">Dormitorio con vista</span><span data-col="Camas">Cama en dormitorio</span><span data-col="Vista">Montañas y río</span><span data-col="Precio">Según tus fechas</span><i aria-hidden="true">→</i></button>
+    <button type="button"><span class="f-tipo">Habitación privada</span><span data-col="Camas">Dos camas</span><span data-col="Vista">Al verde</span><span data-col="Precio">Según tus fechas</span><i aria-hidden="true">→</i></button>
+    <button type="button"><span class="f-tipo">Cabaña de madera</span><span data-col="Camas">Consultanos</span><span data-col="Vista">Al verde</span><span data-col="Precio">Según tus fechas</span><i aria-hidden="true">→</i></button>
+  </div>
+  <div class="libreta"><div class="tapa" aria-hidden="true"></div>
+    <div class="libro">
+      <article class="cuarto" data-nombre="Dormitorios compartidos">
+        <div class="hoja foto"><img src="assets/habitaciones/compartido.webp" width="1200" height="900" alt="Dormitorio compartido con camas, litera y ventana hacia el bosque" draggable="false"><p class="nota">la ventana da al bosque</p></div>
+        <div class="hoja ficha"><h3>Dormitorios compartidos</h3><ul><li>Camas y literas</li><li>Ventanas al bosque</li><li>Wifi gratis</li><li>Casillero</li></ul><button type="button" class="btn" data-cuarto="1">Elegir este cuarto</button></div>
+      </article>
+      <article class="cuarto" data-nombre="Dormitorio con vista">
+        <div class="hoja foto"><img src="assets/habitaciones/dormitorio-vista.webp" width="1200" height="800" alt="Dormitorio con ventanal frente a las montañas" draggable="false"><p class="nota">despertar mirando el valle</p></div>
+        <div class="hoja ficha"><h3>Dormitorio con vista</h3><ul><li>Ventanal de lado a lado</li><li>Vista a las montañas y al río</li><li>Wifi gratis</li><li>Casillero</li></ul><button type="button" class="btn" data-cuarto="2">Elegir este cuarto</button></div>
+      </article>
+      <article class="cuarto" data-nombre="Habitación privada">
+        <div class="hoja foto"><img src="assets/habitaciones/privada.webp" width="1200" height="900" alt="Habitación privada con dos camas y plantas" draggable="false"><p class="nota">descansar a tu ritmo</p></div>
+        <div class="hoja ficha"><h3>Habitación privada</h3><ul><li>Dos camas</li><li>Plantas y ventanas al verde</li><li>Wifi gratis</li><li>Casillero</li></ul><button type="button" class="btn" data-cuarto="3">Elegir este cuarto</button></div>
+      </article>
+      <article class="cuarto" data-nombre="Cabañas de madera">
+        <div class="hoja foto"><img src="assets/habitaciones/cabana.webp" width="1200" height="1600" alt="Cabaña de madera con techo de palma" draggable="false"><p class="nota">entre la vegetación</p></div>
+        <div class="hoja ficha"><h3>Cabañas de madera</h3><ul><li>Madera y techo de palma</li><li>Terraza entre la vegetación</li><li>Wifi gratis</li><li>Casillero</li></ul><button type="button" class="btn" data-cuarto="4">Elegir este cuarto</button></div>
+      </article>
+      <button type="button" class="esquina" aria-label="Pasar a la siguiente habitación"></button>
+    </div>
+  </div>
+  <div class="pasar"><button type="button" data-paso="-1" aria-label="Habitación anterior">←</button><span class="cuenta" aria-live="polite"></span><button type="button" data-paso="1" aria-label="Habitación siguiente">→</button></div>
+
+</section>
+
+<!-- Galería -->
+<section class="galeria" id="galeria" data-acto="calma" aria-labelledby="t-gal">
+  <div class="galeria-cabeza"><h2 id="t-gal">Mirá alrededor</h2><p class="flechas"><button type="button" data-paso="-1" aria-label="Fotos anteriores">←</button><button type="button" data-paso="1" aria-label="Fotos siguientes">→</button></p></div>
+  <ul class="tira" tabindex="0" aria-label="Fotos del lodge">
+    <li><img src="assets/kdovzcfhdv6fhr0zp9yg.webp" width="1024" height="863" alt="Terraza de madera con sillas y vista a las montañas" loading="lazy"></li>
+    <li><img src="assets/62f9b852.webp" width="1200" height="577" alt="Sillas y sombrilla junto a la piscina al anochecer" loading="lazy"></li>
+    <li><img src="assets/piscina-jardin.webp" width="1200" height="1251" alt="La piscina de día, vista desde el jardín" loading="lazy"></li>
+    <li><img src="assets/rv8kdf84mfvyfoztewc5.webp" width="1024" height="576" alt="La piscina y el pabellón de palma desde el aire" loading="lazy"></li>
+  </ul>
 </section>
 
 <!-- 09 Your Next Story: las dos mitades se encuentran -->
 <section class="final" id="reservar" data-acto="calma" aria-labelledby="t-fin">
-  <div class="diptico"><div class="d-dia"><img src="assets/lodge-amanecer.webp" width="900" height="750" alt="El lodge al amanecer" loading="lazy"></div><div class="d-noche"><img src="assets/9b00ddf0.webp" width="1200" height="800" alt="El lodge de noche" loading="lazy"></div>
+  <div class="diptico"><div class="d-dia"><img src="assets/lodge-amanecer.webp" srcset="assets/lodge-amanecer.webp 1200w, assets/lodge-amanecer-1800.webp 1800w, assets/lodge-amanecer-2400.webp 2400w" sizes="(max-width:820px) 160vw, 100vw" width="1200" height="1000" alt="El lodge al amanecer" loading="lazy"></div><div class="d-noche"><img src="assets/9b00ddf0.webp" srcset="assets/9b00ddf0.webp 1200w, assets/9b00ddf0-2400.webp 2400w" sizes="100vw" width="1200" height="800" alt="El lodge de noche" loading="lazy"></div>
     <h2 id="t-fin" lang="en"><em>See you</em> <span>at Zephyr.</span></h2></div>
-  <form class="reserva" action="https://wa.me/50246460909" target="_blank"><input type="hidden" name="text" value="Hola, quiero consultar disponibilidad">
-    <p class="grande">Dinos cuándo llegas. Te respondemos por WhatsApp con disponibilidad y precio.</p>
-    <label>Llegada<input type="date" id="llegada" required></label><label>Noches<input type="number" id="noches" min="1" max="60" value="2" required inputmode="numeric"></label><label>Personas<input type="number" id="personas" min="1" max="40" value="2" required inputmode="numeric"></label>
-    <button class="btn" type="submit">Consultar por WhatsApp</button></form>
-  <div class="practico">
+  <div class="cierre"><p class="grande">Contanos cuándo llegás. Te respondemos por WhatsApp con disponibilidad y precio.</p><button type="button" class="btn" data-reservar>Elegir fechas</button>
+    <ul class="claro"><li>9.1 en Hostelworld, con 921 reseñas</li><li>Pagás al llegar</li><li>Cancelás hasta 3 días antes</li></ul></div>
+  <div class="camino"><h3>¿Desde dónde venís?</h3><p>Elegí tu punto de partida y preguntanos cómo llegar a Lanquín.</p>
+    <ul><li><a href="https://wa.me/50246460909?text=Hola%2C%20%C2%BFc%C3%B3mo%20llego%20a%20Zephyr%20desde%20Antigua%20Guatemala%3F" target="_blank" rel="noopener">Antigua Guatemala</a></li><li><a href="https://wa.me/50246460909?text=Hola%2C%20%C2%BFc%C3%B3mo%20llego%20a%20Zephyr%20desde%20la%20Ciudad%20de%20Guatemala%3F" target="_blank" rel="noopener">Ciudad de Guatemala</a></li><li><a href="https://wa.me/50246460909?text=Hola%2C%20%C2%BFc%C3%B3mo%20llego%20a%20Zephyr%20desde%20Flores%3F" target="_blank" rel="noopener">Flores o Tikal</a></li><li><a href="https://wa.me/50246460909?text=Hola%2C%20%C2%BFc%C3%B3mo%20llego%20a%20Zephyr%20desde%20R%C3%ADo%20Dulce%3F" target="_blank" rel="noopener">Río Dulce</a></li><li><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20llegar%20a%20Zephyr" target="_blank" rel="noopener">Otro lugar</a></li></ul></div>
+  <div class="practico" id="info">
     <!-- CONFIRMAR: Hostelworld indica salida hasta las 12:00 -->
     <dl><div><dt>Check-in</dt><dd>15:00 a 22:00</dd></div><div><dt>Check-out</dt><dd>Antes de las 11:00</dd></div><div><dt>Recepción</dt><dd>07:00 a 22:00</dd></div><div><dt>Piscina</dt><dd>08:00 a 20:00</dd></div><div><dt>Edad</dt><dd>Solo mayores de 18</dd></div></dl>
-    <div class="preguntas"><details><summary>¿Incluye desayuno?</summary><p>No está incluido, pero puedes pedir comida y bebida en el lodge.</p></details>
+    <div class="preguntas"><details><summary>¿Incluye desayuno?</summary><p>No está incluido, pero podés pedir comida y bebida en el lodge.</p></details>
     <details><summary>¿Cómo se paga?</summary><p>Al llegar, en efectivo, con tarjeta de crédito o débito, o por transferencia.</p></details>
-    <details><summary>¿Puedo cancelar?</summary><p>Sí, hasta 3 días antes de tu llegada. Si cancelas después o no te presentas, se cobra la primera noche.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Sí, hasta 3 días antes de tu llegada. Si cancelás después o no te presentás, se cobra la primera noche.</p></details>
     <details><summary>¿Hay wifi y estacionamiento?</summary><p>Sí, los dos son gratis. También hay casilleros y consigna de equipaje.</p></details>
     <details><summary>¿Se aceptan mascotas?</summary><p>No se aceptan mascotas.</p></details></div>
   </div>
@@ -226,10 +255,18 @@
   <p><a href="tel:+50246460909">+502 4646 0909</a><br><a href="mailto:zephyrlodgelanquin@gmail.com">zephyrlodgelanquin@gmail.com</a></p>
   <p><a href="https://www.instagram.com/zephyr_lodge/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/zephyrlodgelanquin/" target="_blank" rel="noopener">Facebook</a></p></footer>
 
-<dialog class="cajon" aria-label="Menú"><a href="#inicio">Inicio</a><a href="#calma">La calma</a><a href="#habitaciones">Habitaciones</a><a href="#noche">La noche</a><a href="#raiz">Guatemala</a><a href="#reservar">Reservar</a><button type="button">Cerrar</button></dialog>
-<script src="js/idioma.js?v=26" defer></script>
-<script src="js/transitions.js?v=26" defer></script>
-<script src="js/interactions.js?v=26" defer></script>
-<script src="js/main.js?v=26" defer></script>
+<dialog class="cajon" aria-label="Menú"><a href="#calma">El día</a><a href="#noche">La noche</a><a href="#habitaciones">Camas</a><a href="#galeria">Galería</a><a href="#info">Info</a><a href="#reserva" data-reservar>Reservar</a><div class="temas" role="group" aria-label="Luz de la página"><button type="button" value="dia">Día</button><button type="button" value="tarde">Atardecer</button><button type="button" value="noche">Noche</button></div><button type="button" class="cerrar">Cerrar</button></dialog>
+<!-- RESERVA FIJA: arma el mensaje de WhatsApp. No guarda ningún dato. -->
+<form class="reserva" id="reserva" action="https://wa.me/50246460909" target="_blank" aria-label="Reservar"><input type="hidden" name="text" value="Hola, quiero consultar disponibilidad">
+  <button type="button" class="reserva-abrir" aria-expanded="false" aria-controls="reserva-campos"><span>Fechas, personas y cuarto</span><i class="mas" aria-hidden="true"></i></button>
+  <div class="reserva-campos" id="reserva-campos">
+    <label>Llegada<input type="date" id="llegada" required></label><label>Salida<input type="date" id="salida" required></label><label>Personas<input type="number" id="personas" min="1" max="40" value="2" required inputmode="numeric"></label>
+    <label>Cuarto<select id="cuarto"><option value="">Todavía no sé</option><option value="1">Dormitorio compartido</option><option value="2">Dormitorio con vista</option><option value="3">Habitación privada</option><option value="4">Cabaña de madera</option></select></label>
+    <button class="btn" type="submit">Enviar por WhatsApp</button></div>
+</form>
+<script src="js/idioma.js?v=54" defer></script>
+<script src="js/transitions.js?v=54" defer></script>
+<script src="js/interactions.js?v=54" defer></script>
+<script src="js/main.js?v=54" defer></script>
 </body>
 </html>

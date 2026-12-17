@@ -17,10 +17,22 @@
     if (mov && z.el.id === 'giro' && (linea - z.top) / (z.h - vh) > .6) acto = 'noche';
     if (raiz.dataset.acto !== acto) raiz.dataset.acto = acto;
     barra.classList.toggle('arriba', y < vh * .8);
-    const aqui = (zonas.filter(q => q.top <= y + vh * .4).pop() || zonas[0]).el;
-    const destino = aqui.matches('.pliegue') ? '#habitaciones' : '#' + aqui.id;
-    const vigente = enlaces.find(e => e.hash === destino);
+    /* Cada tramo pertenece al último enlace que quedó atrás; el pliegue ya es parte de las camas */
+    const vigente = zonas.filter(q => q.top <= y + vh * .4).map(q => q.el.matches('.pliegue') ? '#habitaciones' : '#' + q.el.id)
+      .map(d => enlaces.find(e => e.hash === d)).filter(Boolean).pop();
     enlaces.forEach(e => e === vigente ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'));
+  }
+
+  /* El sol recorre la línea de la cabecera: [sección, avance dentro de ella, hora] */
+  const sol = $('.sol'), reloj = $('b', sol), HORAS = [['calma', 0, 8], ['afuera', .7, 10], ['agua', 0, 15], ['giro', .36, 18], ['giro', .97, 21]];
+  let puntos = [], finNoche = 0;
+  function moverSol(y) {
+    let h = puntos[0][1];
+    puntos.forEach(([a, ha], i) => { const s = puntos[i + 1]; if (y >= a) h = s ? ha + (s[1] - ha) * lim((y - a) / (s[0] - a)) : ha; });
+    sol.style.setProperty('--x', ((h - 8) / 13).toFixed(4));
+    sol.classList.toggle('fuera', y < puntos[0][0] - vh * .3 || y > finNoche);
+    const min = Math.round(h * 6) * 10;
+    reloj.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
   }
 
   /* escenas: progreso 0-1 dentro de una sección fija. capas: posición 1 (entra), 0 (centro), -1 (sale). */
@@ -50,12 +62,13 @@
     });
 
     /* Transición 2: un círculo se abre en el papel del diario y aparece el río */
-    const rio = $('.afuera-foto'), rioImg = $('img', rio), tAf = $('#t-afuera');
+    const rio = $('.afuera-foto'), rioImg = $('img', rio), tAf = $('#t-afuera'), diez = $('.afuera .marca');
     escena('.afuera', p => {
       rio.style.clipPath = `circle(${mezcla(9, 76, tramo(p, 0, .55))}% at 50% 50%)`;
       rioImg.style.transform = `scale(${mezcla(1.35, 1.02, p)})`;
       const t = tramo(p, .42, .72);
-      tAf.style.opacity = t;
+      tAf.style.opacity = diez.style.opacity = t;
+      diez.style.transform = `translateX(${(1 - t) * 10}%)`;
       tAf.style.transform = `translateY(${(1 - t) * 60}px)`;
     });
 
@@ -68,7 +81,7 @@
       svg.append(lineas[i]);
     });
     const dia = $('.giro-dia'), diaImg = $('img', dia), ocaso = $('.giro-ocaso'), ocasoImg = $('img', ocaso), sombra = $('.giro-sombra');
-    const [g1, g2, g3] = $$('.giro-t'), noche = $('.giro-noche'), nocheImg = $('img', noche), no = $('.giro-no'), [n1, n2] = $$('span', no);
+    const [g1, g2, g3] = $$('.giro-t'), noche = $('.giro-noche'), nocheImg = $('img', noche), no = $('.giro-no'), [n1, n2] = $$('span', no), seis = $('.h18'), nueve = $('.h21');
 
     const frase = (el, p, a, b, c, d, dx = 0) => {
       const e = tramo(p, a, b), s = tramo(p, c, d);
@@ -103,8 +116,12 @@
       frase(g1, p, .005, .05, .14, .2);
       frase(g2, p, .25, .31, .37, .42);
 
-      ocaso.style.opacity = tramo(p, .3, .44);
-      ocasoImg.style.transform = `scale(${mezcla(1.16, 1, tramo(p, .3, .66))})`;
+      const pone = tramo(p, .27, .34), quita = tramo(p, .39, .44);
+      seis.style.opacity = pone * (1 - quita);
+      seis.style.transform = `translateY(${(1 - pone) * 70}px)`;
+
+      ocaso.style.opacity = tramo(p, .2, .29);
+      ocasoImg.style.transform = `scale(${mezcla(1.16, 1, tramo(p, .2, .6))})`;
       sombra.style.opacity = tramo(p, .36, .56) * .72;
       frase(g3, p, .42, .48, .57, .63, -40);
       g3.style.fontWeight = Math.round(mezcla(300, 900, tramo(p, .45, .58)) / 25) * 25;
@@ -117,12 +134,15 @@
         l.style.opacity = trazo;
       });
 
-      const entra = tramo(p, .67, .77);
+      /* El titular cruza, se va por los lados y deja las 21:00 sobre la foto */
+      const entra = tramo(p, .66, .75), sale = tramo(p, .88, .95);
       no.style.visibility = entra > 0 ? 'visible' : 'hidden';
-      n1.style.transform = `translateX(${(entra - 1) * 110}%)`;
-      n2.style.transform = `translateX(${(1 - entra) * 110}%)`;
+      n1.style.transform = `translateX(${(entra - 1 - sale) * 110}%)`;
+      n2.style.transform = `translateX(${(1 - entra + sale) * 110}%)`;
 
-      const ab = tramo(p, .79, .95) * 64;
+      const ab = tramo(p, .77, .9) * 64, t21 = tramo(p, .92, .98);
+      nueve.style.opacity = t21;
+      nueve.style.transform = `translateY(${(1 - t21) * 40}%)`;
       noche.style.visibility = ab > .2 ? 'visible' : 'hidden';
       noche.style.clipPath = dentada(ab);
       nocheImg.style.transform = `scale(${mezcla(1.3, 1, tramo(p, .79, 1))})`;
@@ -161,6 +181,8 @@
     zonas = actos.map(el => ({ el, ...caja(el) }));
     escenas.forEach(s => Object.assign(s, caja(s.el), { ultimo: null }));
     capas.forEach(s => Object.assign(s, caja(s.el)));
+    puntos = HORAS.map(([id, av, h]) => { const c = caja(document.getElementById(id)); return [c.top - 64 + Math.max(0, c.h - vh) * av, h]; });
+    const n = caja($('#noche')); finNoche = n.top + n.h - vh * .5;
     $('.ondas').setAttribute('viewBox', `0 0 ${vw} ${vh}`);
     pedir();
   }
@@ -168,6 +190,7 @@
     pedido = 0;
     const y = scrollY;
     marcarActo(y);
+    moverSol(y);
     for (const s of escenas) {
       const p = s.el.id === 'inicio' ? lim(y / vh) : lim((y - s.top) / Math.max(1, s.h - vh));
       if (p !== s.ultimo) { s.pintar(p, y); s.ultimo = p; }
@@ -203,7 +226,7 @@
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); }
     }), { threshold: .12 });
-    $$('.palabras,.vela,.centro,.abre-h,.corte,.corte-lado,.tarjetas article,.materia li').forEach(x => ver.observe(x));
+    $$('.palabras,.vela,.centro,.abre-h,.corte,.corte-lado,.calma .marca,.agua-foto,.tarjetas article,.materia li').forEach(x => ver.observe(x));
   }
   medir();
 })();

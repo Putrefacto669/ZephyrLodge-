@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zephyr Lodge · Tres direcciones de arte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+/* Tablero de presentación. No es código de la landing. */
+:root{--forest:#28382d;--sand:#b5a184;--linen:#e9e0cf;--wood:#754c38;--char:#292722;--paper:#f5f0e6;
+--display:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--hand:"La Belle Aurore",cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--char);font:400 16px/1.6 var(--sans)}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.72) sepia(.14) contrast(.98)}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.02;text-wrap:balance}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,48px)}
+header{padding:64px 0 56px}
+header h1{font-size:clamp(44px,7vw,92px);max-width:12ch}
+header p{max-width:60ch;margin-top:22px;font-size:18px}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding:32px 0 80px;border-top:1px solid var(--char)}
+.diag h2{grid-column:1/-1;font-size:38px;margin-bottom:6px}
+.diag h3{font:600 16px/1.4 var(--sans);margin-bottom:4px}
+.diag p{max-width:56ch}
+.dir{padding:72px 0 84px}
+.dir.a{background:#e4d9c5}.dir.b{background:var(--paper)}.dir.c{background:#d8cdb8}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 56px;align-items:end;margin-bottom:34px}
+.intro h2{font-size:clamp(40px,5.4vw,72px)}
+.intro p{max-width:54ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 21%;gap:24px;align-items:end}
+.m{container-type:inline-size;position:relative;overflow:hidden;box-shadow:0 24px 50px -28px #2927228c}
+.desk{aspect-ratio:16/10}.mob{aspect-ratio:9/18}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:24px}
+.cell{min-height:290px;display:grid;place-items:center;padding:26px;position:relative;overflow:hidden}
+.cell svg{max-width:100%}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px 40px;margin-top:34px}
+.notes h3{font:600 16px/1.4 var(--sans);margin-bottom:6px}
+.pal{display:flex;height:54px;margin-top:24px}.pal i{display:block}
+.test{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+
+/* A · El registro */
+.plaid{background-color:#b5a184;background-image:
+ repeating-linear-gradient(0deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px),
+ repeating-linear-gradient(90deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px)}
+.plaid{background-image:
+ repeating-linear-gradient(0deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px),
+ repeating-linear-gradient(90deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px)}
+.reg{background:var(--linen)}
+.reg .plaid{position:absolute;inset:0 auto 0 0;width:13cqw}
+.reg .page{position:absolute;inset:0 0 0 13cqw;background:repeating-linear-gradient(transparent 0 calc(4cqw - 1px),#754c3838 calc(4cqw - 1px) 4cqw)}
+.reg .em{position:absolute;left:6.2cqw;top:5cqw;width:14cqw;background:var(--linen);border-radius:50%}
+.reg .h{position:absolute;left:24cqw;top:8cqw;font:500 8.2cqw/8cqw var(--display);color:var(--wood)}
+.reg .ph{position:absolute;right:5cqw;bottom:5cqw;width:35cqw;height:31cqw;border:1cqw solid var(--paper);box-shadow:0 .6cqw 1.6cqw #29272240}
+.reg dl{position:absolute;left:24cqw;bottom:6.2cqw;width:28cqw;font-size:1.35cqw;line-height:4cqw}
+.reg dl div{display:flex;justify-content:space-between;align-items:baseline}
+.reg dd{font:400 2.5cqw/4cqw var(--hand);color:var(--forest)}
+.mob.reg .plaid{inset:0 0 auto 0;width:100%;height:26cqw}
+.mob.reg .page{inset:26cqw 0 0 0;background:repeating-linear-gradient(transparent 0 calc(12cqw - 1px),#754c3838 calc(12cqw - 1px) 12cqw)}
+.mob.reg .em{left:8cqw;top:8cqw;width:36cqw}
+.mob.reg .h{left:8cqw;top:54cqw;font-size:18cqw;line-height:17cqw}
+.mob.reg .ph{right:8cqw;bottom:10cqw;width:84cqw;height:78cqw;border-width:3cqw}
+
+/* B · La ventana */
+.win{background:var(--char)}
+.win .g{position:absolute;inset:0;display:grid;gap:.75cqw;grid-template-columns:1.5fr 1fr 1fr 1.25fr;grid-template-rows:1fr 1.55fr .7fr}
+.win .view{position:absolute;inset:0 0 0 0}
+.win .p{background:var(--linen);position:relative}
+.win .o{box-shadow:0 0 0 .75cqw var(--char)}
+.win .t{grid-column:1/3;grid-row:2;padding:3cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.win .t b{font:500 7cqw/.95 var(--display)}
+.win .l{padding:2.4cqw 3cqw}
+.win .n{font-size:1.35cqw;padding:2.4cqw;display:flex;align-items:end}
+.win .sandp{background:var(--sand)}
+.mob.win .g{gap:2cqw;grid-template-columns:1.6fr 1fr;grid-template-rows:.55fr 1.5fr 1.2fr .5fr}
+.mob.win .o{box-shadow:0 0 0 2cqw var(--char)}
+.mob.win .t{grid-column:1/3;grid-row:3;padding:7cqw}.mob.win .t b{font-size:17cqw}
+.mob.win .l{padding:6cqw}
+
+/* C · Viento del oeste */
+.wind{background:var(--linen)}
+.wind svg.line{position:absolute;inset:0;width:100%;height:100%}
+.wind .ph{position:absolute;box-shadow:0 .8cqw 2cqw #29272238}
+.wind .p1{left:44cqw;top:7cqw;width:42cqw;height:35cqw}
+.wind .p2{left:79cqw;top:34cqw;width:15cqw;height:20cqw;border:.7cqw solid var(--paper)}
+.wind .h{position:absolute;left:6cqw;top:17cqw;font:500 8cqw/.94 var(--display);color:var(--forest)}
+.wind .h span{display:block}.wind .h span:nth-child(2){margin-left:5cqw}.wind .h span:nth-child(3){margin-left:12cqw;font-style:italic;color:var(--wood)}
+.wind .lg{position:absolute;left:6cqw;top:5cqw;display:flex;gap:1.2cqw;align-items:center;font:500 2.7cqw/1 var(--display)}
+.wind .lg svg{width:4.4cqw}
+.wind .c{position:absolute;left:18cqw;bottom:6cqw;width:24cqw;font-size:1.4cqw;line-height:1.6}
+.wind .hn{position:absolute;left:52cqw;bottom:6.5cqw;font:400 2.3cqw/1.2 var(--hand);color:var(--wood)}
+.mob.wind .p1{left:20cqw;top:26cqw;width:80cqw;height:82cqw}
+.mob.wind .p2{display:none}
+.mob.wind .lg{left:7cqw;top:8cqw;font-size:10cqw;gap:3cqw}.mob.wind .lg svg{width:13cqw}
+.mob.wind .h{left:7cqw;top:125cqw;font-size:20cqw}
+.mob.wind .h span:nth-child(2){margin-left:7cqw}.mob.wind .h span:nth-child(3){margin-left:14cqw}
+
+/* fichas de habitación */
+.card{width:min(100%,290px);position:relative}
+.ca{background:var(--linen);padding:16px 18px;border:1px solid var(--wood)}
+.ca .f{height:120px;margin-bottom:10px}
+.ca h4,.cb h4,.cc h4{margin:0;font:500 25px/1.05 var(--display)}
+.ca small,.cc small{font:400 20px/1.2 var(--hand);color:var(--wood)}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--char);padding:5px;height:220px}
+.cb .f{overflow:hidden}.cb .w{background:var(--linen);padding:14px;display:flex;align-items:end}
+.cc{height:220px}
+.cc .under{position:absolute;inset:8px 0 0 12px;background:var(--linen)}
+.cc .top{position:absolute;inset:0 12px 8px 0;background:var(--paper);padding:12px;clip-path:polygon(0 0,100% 0,100% 74%,78% 100%,0 100%)}
+.cc .fold{position:absolute;right:12px;bottom:8px;width:calc((100% - 12px)*.22);height:calc((100% - 8px)*.26);background:linear-gradient(135deg,#cbbd9f,#f2eadb 48%,transparent 50%)}
+.cc .f{height:118px;margin-bottom:8px}
+
+.rec{background:var(--forest);color:var(--linen);padding:76px 0}
+.rec h2{font-size:clamp(38px,5vw,66px);max-width:17ch}
+.rec .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:28px}
+.conf{padding:64px 0 90px}.conf h2{font-size:38px;margin-bottom:18px}
+.conf li{margin-bottom:10px;max-width:76ch}.conf ul{padding-left:20px}
+@media(max-width:820px){
+ .diag,.intro,.row,.notes,.rec .two{grid-template-columns:1fr}
+ .stage{grid-template-columns:1fr}.mob{width:62%;justify-self:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="sym" viewBox="0 0 120 120"><path d="M14 35C34 24 62 27 94 32C73 50 48 70 25 92C50 82 77 80 97 87C111 92 110 108 98 108C90 108 87 100 92 96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="emb" viewBox="0 0 220 220">
+  <circle cx="110" cy="110" r="104" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path id="t1" d="M29 110a81 81 0 0 1 162 0" fill="none"/><path id="t2" d="M16 110a94 94 0 0 0 188 0" fill="none"/>
+  <g fill="currentColor" font-family="Cormorant Garamond,Georgia,serif" font-weight="600"><text font-size="24" letter-spacing="4"><textPath href="#t1" startOffset="50%" text-anchor="middle">ZEPHYR LODGE</textPath></text><text font-size="15" letter-spacing="3"><textPath href="#t2" startOffset="50%" text-anchor="middle">LANQUÍN · GUATEMALA</textPath></text></g>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M110 68V158M92 158H128"/><path d="M56 98H154M56 98l15-10M56 98l15 10"/><path d="M138 84H164L142 112H168"/></g>
+  <g fill="currentColor" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="19" text-anchor="middle"><text x="84" y="141">O</text><text x="136" y="141">E</text></g><path d="M94 135H126" stroke="currentColor" stroke-width="2"/>
+ </symbol>
+ <symbol id="word" viewBox="0 0 380 150"><text x="8" y="84" font-family="Cormorant Garamond,Georgia,serif" font-size="112" font-weight="500" fill="currentColor" letter-spacing="-2">Zephyr</text><path d="M12 130H206" stroke="currentColor" stroke-width="3"/><text x="222" y="137" font-family="DM Sans,Arial" font-size="21" fill="currentColor">Lodge, Lanquín</text></symbol>
+</defs></svg>
+
+<div class="wrap">
+ <header><h1>Tres maneras de bajar el ritmo</h1>
+ <p>Direcciones de arte para Zephyr Lodge. Los bocetos muestran intención: composición, tono y lenguaje gráfico. Los logotipos son semillas; se desarrollan en la Fase 1 sobre la dirección que elijas.</p></header>
+ <section class="diag"><h2>Qué falla en el sitio anterior</h2>
+  <div><h3>Sigue el guion de Greengos</h3><p>El lodge, detalles, habitaciones, actividades, comida, ubicación, galería. Mismo orden, mismas frases en tríos, títulos gruesos en mayúsculas y bloques de color por sección.</p></div>
+  <div><h3>La marca es intercambiable</h3><p>Sin el logo, la página podría ser de cualquier hostel tropical. Nada en ella viene del lugar.</p></div>
+  <div><h3>Todo pesa lo mismo</h3><p>Cada sección repite etiqueta numerada, título y fotos en tarjetas. No hay pausas, y la pausa es justo lo que se quiere vender.</p></div>
+  <div><h3>Lo que sí vale la pena conservar</h3><p>La libreta de habitaciones que se hojea, y tres cosas reales de las fotos: la ventana de marco negro, las mantas a cuadros y la neblina en el valle.</p></div>
+ </section>
+</div>
+
+<section class="dir a"><div class="wrap">
+ <div class="intro"><h2>A. El registro</h2><p>La web como el libro de registro de una casa antigua: renglones, anotaciones, un sello. Llegar es firmar. El patrón a cuadros sale de las mantas que ya están en los cuartos.</p></div>
+ <div class="stage">
+  <div class="m desk reg"><div class="plaid"></div><div class="page"></div><svg class="em" style="color:#754c38" viewBox="0 0 220 220"><use href="#emb"/></svg><div class="h">Firma, deja<br>la mochila,<br>quédate.</div><dl><div><dt>Lugar</dt><dd>Lanquín</dd></div><div><dt>Procedencia</dt><dd>de muy lejos</dd></div><div><dt>Prisa</dt><dd>ninguna</dd></div></dl><div class="ph"><img src="../assets/kdovzcfhdv6fhr0zp9yg.webp" alt="Terraza de madera con hamaca frente al valle"></div></div>
+  <div class="m mob reg"><div class="plaid"></div><div class="page"></div><svg class="em" style="color:#754c38" viewBox="0 0 220 220"><use href="#emb"/></svg><div class="h">Firma y quédate.</div><div class="ph"><img src="../assets/kdovzcfhdv6fhr0zp9yg.webp" alt=""></div></div>
+ </div>
+ <div class="row">
+  <div class="cell" style="background:var(--linen);color:var(--wood)"><svg width="215" height="215" role="img" aria-label="Emblema con veleta que apunta al oeste"><use href="#emb"/></svg></div>
+  <div class="cell plaid"></div>
+  <div class="cell" style="background:#cdbd9f"><div class="card ca"><div class="f"><img src="../assets/habitaciones/dormitorio-vista.webp" alt="Dormitorio con ventanal y mantas a cuadros"></div><h4>Dormitorio con vista</h4><small>ventanal hacia el valle</small></div></div>
+ </div>
+ <div class="pal" aria-label="Proporción de color"><i style="flex:50;background:var(--linen)"></i><i style="flex:22;background:var(--wood)"></i><i style="flex:16;background:var(--sand)"></i><i style="flex:7;background:var(--forest)"></i><i style="flex:5;background:var(--char)"></i></div>
+ <div class="notes"><div><h3>Logotipo: emblema</h3><p>Una veleta. Señala de dónde viene el viento, así que apunta al oeste, y su cola es una Z.</p></div><div><h3>Habitaciones</h3><p>Cada cuarto es un asiento del libro, con foto pegada y nota a mano. La hoja gira como en un registro.</p></div><div><h3>Riesgo</h3><p>Es la más cercana a lo vintage. Puede sentirse disfrazada, y el emblema pierde detalle en tamaños pequeños.</p></div></div>
+</div></section>
+
+<section class="dir b"><div class="wrap">
+ <div class="intro"><h2>B. La ventana</h2><p>La web es la ventana del dormitorio: un marco oscuro dividido en paños. En unos se ve el valle, en otros se lee. La retícula cambia en cada sección, pero siempre es la misma ventana.</p></div>
+ <div class="stage">
+  <div class="m desk win"><div class="view"><img src="../assets/lodge-amanecer.webp" alt="Neblina del amanecer sobre el valle y la piscina"></div><div class="g"><div class="p o l"><svg style="width:100%;height:100%" viewBox="0 0 380 150"><use href="#word"/></svg></div><div class="o"></div><div class="o"></div><div class="o"></div><div class="p o t"><b>Primero,<br>mira un rato.</b></div><div class="o" style="grid-column:3/5"></div><div class="p o sandp"></div><div class="o"></div><div class="o"></div><div class="p o n">Lanquín, Alta Verapaz</div></div></div>
+  <div class="m mob win"><div class="view"><img src="../assets/lodge-amanecer.webp" alt=""></div><div class="g"><div class="p o l"><svg style="width:100%;height:100%" viewBox="0 0 380 150"><use href="#word"/></svg></div><div class="o"></div><div class="o"></div><div class="o"></div><div class="p o t"><b>Primero, mira un rato.</b></div><div class="p o sandp"></div><div class="o"></div></div></div>
+ </div>
+ <div class="row">
+  <div class="cell" style="background:var(--linen)"><svg width="310" height="122" viewBox="0 0 380 150" role="img" aria-label="Logotipo tipográfico Zephyr"><use href="#word"/></svg></div>
+  <div class="cell" style="padding:0"><img src="../assets/a632188f.avif" alt="Ventana real del lodge, de marco negro, frente a las montañas" style="position:absolute;inset:0"></div>
+  <div class="cell" style="background:var(--sand)"><div class="card cb"><div class="f" style="grid-row:1/3"><img src="../assets/habitaciones/dormitorio-vista.webp" alt="Dormitorio con ventanal"></div><div class="f"><img src="../assets/habitaciones/dormitorio-vista.webp" alt="" style="object-position:100% 100%;transform:scale(1.8);transform-origin:100% 100%"></div><div class="w"><h4>Dormitorio con vista</h4></div></div></div>
+ </div>
+ <div class="pal" aria-label="Proporción de color"><i style="flex:52;background:var(--linen)"></i><i style="flex:20;background:var(--char)"></i><i style="flex:16;background:var(--sand)"></i><i style="flex:7;background:var(--wood)"></i><i style="flex:5;background:var(--forest)"></i></div>
+ <div class="notes"><div><h3>Logotipo: wordmark</h3><p>Cormorant con una línea de base larga, como un alféizar. Sobrio; la personalidad la pone el marco.</p></div><div><h3>Habitaciones</h3><p>Cada cuarto es una ventana de varios paños. Se abre como una hoja con bisagra y muestra los detalles detrás.</p></div><div><h3>Riesgo</h3><p>Es rígida. Sin algo orgánico que la suavice, puede leerse como revista de arquitectura antes que como hospitalidad.</p></div></div>
+</div></section>
+
+<section class="dir c"><div class="wrap">
+ <div class="intro"><h2>C. Viento del oeste</h2><p>Céfiro es el viento suave del oeste. Sopla de izquierda a derecha, igual que se lee y que se pasa una página. Una sola línea cruza el sitio y todo lo que toca se desplaza apenas hacia el este.</p></div>
+ <div class="stage">
+  <div class="m desk wind"><svg class="line" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 73C30 66 52 80 84 76S130 72 160 79" fill="none" stroke="#754c38" stroke-width=".45"/></svg><div class="lg"><svg viewBox="0 0 120 120"><use href="#sym"/></svg>Zephyr Lodge</div><div class="ph p1"><img src="../assets/lodge-amanecer.webp" alt="Neblina del amanecer sobre el valle"></div><div class="ph p2"><img src="../assets/terraza-hamaca.webp" alt="Terraza con hamaca"></div><div class="h"><span>El arte</span><span>de ir más</span><span>despacio</span></div><p class="c">Un lodge de madera y palma sobre el valle de Lanquín.</p><div class="hn">la neblina se va sola</div></div>
+  <div class="m mob wind"><svg class="line" viewBox="0 0 90 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 105C24 100 44 109 62 105S82 103 90 106" fill="none" stroke="#754c38" stroke-width=".6"/></svg><div class="lg"><svg viewBox="0 0 120 120"><use href="#sym"/></svg>Zephyr</div><div class="ph p1"><img src="../assets/lodge-amanecer.webp" alt=""></div><div class="h"><span>El arte</span><span>de ir más</span><span>despacio</span></div></div>
+ </div>
+ <div class="row">
+  <div class="cell" style="background:var(--linen);color:var(--forest)"><svg width="170" height="170" role="img" aria-label="Símbolo: una Z trazada como una ráfaga"><use href="#sym"/></svg></div>
+  <div class="cell" style="background:var(--wood);color:var(--linen)"><div class="test"><svg width="96" height="96"><use href="#sym"/></svg><svg width="40" height="40"><use href="#sym"/></svg><svg width="20" height="20"><use href="#sym"/></svg></div></div>
+  <div class="cell" style="background:var(--sand)"><div class="card cc"><div class="under"></div><div class="top"><div class="f"><img src="../assets/habitaciones/dormitorio-vista.webp" alt="Dormitorio con ventanal"></div><h4>Dormitorio con vista</h4><small>ventanal hacia el valle</small></div><div class="fold"></div></div></div>
+ </div>
+ <div class="pal" aria-label="Proporción de color"><i style="flex:50;background:var(--linen)"></i><i style="flex:20;background:var(--sand)"></i><i style="flex:14;background:var(--forest)"></i><i style="flex:11;background:var(--wood)"></i><i style="flex:5;background:var(--char)"></i></div>
+ <div class="notes"><div><h3>Logotipo: símbolo</h3><p>Una Z hecha de un solo trazo, como una ráfaga que entra por la izquierda y se enrosca al frenar.</p></div><div><h3>Habitaciones</h3><p>Un diario de viaje cuya esquina ya está levantada por el viento. Esa esquina invita a pasar la hoja.</p></div><div><h3>Riesgo</h3><p>Las curvas pueden caer en lo genérico. Necesita reglas estrictas: una sola línea y siempre de oeste a este.</p></div></div>
+</div></section>
+
+<section class="rec"><div class="wrap"><h2>Mi recomendación: abrir la ventana y dejar entrar el viento</h2>
+ <div class="two"><p>Unir B y C. La ventana da la estructura, reconocible aun sin el nombre porque existe en el lodge. El viento da el movimiento: la línea, el desplazamiento y la página que se levanta. Cada una corrige el riesgo de la otra.</p><p>Coincide con tu preferencia de wordmark con símbolo. De la dirección A rescataría solo las mantas a cuadros, en dosis pequeñas: el interior de la libreta o el forro de un sobre.</p></div></div></section>
+
+<section class="conf"><div class="wrap"><h2>Por confirmar con el lodge</h2><ul>
+ <li><b>El tono.</b> Hostelworld describe un bar animado para mochileros y explica que no admiten menores por el ambiente de fiesta. Es lo contrario de “The Art of Slowing Down”.</li>
+ <li><b>El logo.</b> Ya existe uno con un tucán. ¿El dueño autoriza reemplazarlo?</li>
+ <li><b>El nombre.</b> El logo dice “River Lodge” y el brief, “Zephyr Lodge”.</li>
+ <li><b>Las fotos.</b> La más ancha mide 1200 px, así que ninguna sirve a pantalla completa. Falta también confirmar los derechos de uso.</li>
+ <li><b>Los testimonios.</b> Hacen falta reseñas reales con permiso para publicarlas.</li>
+</ul></div></section>
+</body>
+</html>

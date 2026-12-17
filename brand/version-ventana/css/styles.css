@@ -1,0 +1,190 @@
+/* Zephyr River Lodge. El tamaño del logo se cambia en --lw: una vez para escritorio y otra para móvil. */
+:root{--ink:#1f100b;--paper:#f8f2e9;--linen:#e9e0cf;--sand:#b5a184;--wood:#754c38;--forest:#28382d;
+  --titulo:"Cormorant Garamond",Georgia,serif;--texto:"DM Sans",Arial,sans-serif;--mano:"La Belle Aurore",cursive;
+  --viento:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linen);color:var(--ink);font:400 17px/1.6 var(--texto)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:500;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(42px,5.4vw,70px)}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+.ancho{max-width:1180px;margin:auto;padding:0 clamp(20px,4vw,48px)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 22px;font-weight:500;text-decoration:none;text-align:center;transition:background .2s}
+.btn:hover{background:var(--wood)}
+.valle img,.suelta,.foto img,.pano img{object-fit:cover;filter:saturate(.72) sepia(.14)}
+
+/* 1. La llegada: las barras nacen del marco del logo */
+.llegada{max-width:1290px;margin:auto;container-type:inline-size}
+.marco{--lx:5cqw;--lw:19cqw;--b:calc(var(--lw)*.029);--by:8cqw;--x:calc(var(--lx) + var(--lw) - var(--b));--x2:61cqw;
+  --alto:max(500px,min(100svh - 180px,46cqw));position:relative;overflow:hidden;height:calc(var(--alto) + 180px)}
+.marco>*{position:absolute}
+.valle{left:var(--x);top:0;width:calc(100cqw - var(--x));height:var(--alto);overflow:hidden}
+.valle img{width:100%;height:100%}
+.barra{background:var(--ink)}
+.v1,.v2,.v3{top:0;width:var(--b);height:var(--alto);transform-origin:top}
+.v1{left:var(--x)}.v2{left:var(--x2)}.v3{right:0;display:none}
+.h1,.h2{height:var(--b);transform-origin:left}
+.h1{top:var(--by);left:var(--x);right:0}.h2{top:var(--alto);left:0;right:0}
+.logo{left:var(--lx);top:calc(var(--by) - var(--lw)*.0721);width:var(--lw)}
+.menu{left:calc(var(--lx) - 2px);top:calc(var(--alto) - 206px);display:grid}
+.menu a{padding:6px 2px;font-weight:500;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 34px/0 2px no-repeat;transition:background-size .35s var(--viento)}
+.menu a:hover{background-size:100% 2px}
+.saludo{left:var(--lx);top:calc(var(--alto) + 24px)}
+.saludo h1{font-size:7.2cqw;white-space:nowrap}.saludo p{margin-top:6px}
+.suelta{right:5cqw;top:calc(var(--alto) - 9cqw);width:13cqw;height:20cqw;box-shadow:0 0 0 var(--b) var(--ink)}
+@media(min-width:1291px){.v3{display:block}}
+
+/* 3. La libreta */
+.habitaciones{background:var(--sand);padding:clamp(56px,6vw,80px) 0 clamp(64px,8vw,104px)}
+.libreta{position:relative;max-width:940px;margin:44px auto 0;padding-right:116px}
+.tapa{position:absolute;inset:14px 102px -16px -14px;box-shadow:0 26px 44px -22px #1f100baa;
+  background:repeating-linear-gradient(0deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px),repeating-linear-gradient(90deg,#754c38b8 0 14px,transparent 14px 40px,#28382d99 40px 46px,transparent 46px 64px),#cdbb9c}
+.libro{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;row-gap:20px}
+.hoja{background:var(--paper);padding:36px;min-height:510px;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cuarto{display:contents}
+.foto{position:relative;grid-column:1;box-shadow:inset -26px 0 26px -24px #1f100b55}
+.foto img{width:100%;flex:1 1 0;min-height:0}
+.foto:before{content:"";position:absolute;z-index:1;top:24px;left:50%;width:104px;height:28px;margin-left:-52px;background:#cdbb9cd9;transform:rotate(-3deg)}
+.nota{font:400 27px/1.3 var(--mano);color:var(--wood);padding-top:20px}
+.ficha{grid-column:2;align-items:flex-start;box-shadow:inset 26px 0 26px -24px #1f100b55}
+.ficha h3{font-size:clamp(34px,4vw,48px)}
+.ficha ul{width:100%;margin:26px 0 30px}.ficha li{padding:9px 0;border-bottom:1px solid #754c3844}
+.js .hoja{grid-row:1}.js .cuarto:not(.on){visibility:hidden}
+.esquina{display:none}
+.js .esquina{display:block;position:absolute;z-index:5;right:0;bottom:0;width:60px;height:60px;padding:0;background:linear-gradient(135deg,#cbbb9c,#fffaf0 46%,#a8967b 50%,var(--linen) 52%);transition:width .35s var(--viento),height .35s var(--viento),opacity .15s}
+.esquina:hover,.esquina:focus-visible{width:92px;height:92px}
+.js .gira .esquina,.js .esquina:disabled{opacity:0;pointer-events:none}
+.pestanas,.pasar{display:none}
+.js .pestanas{position:absolute;right:0;top:34px;width:140px;display:grid;gap:8px}
+.pestanas button{height:58px;padding:0 6px 0 46px;text-align:left;font-size:15px;font-weight:500;color:var(--paper);transform:translateX(-14px);transition:transform .3s var(--viento)}
+.pestanas button:nth-child(1){background:var(--linen);color:var(--ink)}.pestanas button:nth-child(2){background:var(--wood)}.pestanas button:nth-child(3){background:var(--forest)}.pestanas button:nth-child(4){background:var(--ink)}
+.pestanas button:hover,.pestanas [aria-current]{transform:none}
+.pestanas [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.js .pasar{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:38px}
+.pasar button{width:48px;height:48px;font-size:22px}.pasar button:hover{background:#1f100b1a}.pasar button[aria-disabled=true]{opacity:.35;cursor:default;background:none}
+.cuenta{min-width:5em;text-align:center}
+
+/* 4. La ventana: cada paño crece y los demás le ceden espacio */
+.vida{background:var(--ink)}
+.ventana{--g:9px;display:flex;gap:var(--g);height:min(820px,max(600px,88svh));max-width:1500px;margin:auto;padding:var(--g) 0}
+.col{display:flex;flex-direction:column;gap:var(--g);flex:1 1 0;min-width:0}.col.ancha{flex-grow:1.25}
+.col,.pano,.texto{transition:flex-grow .8s var(--viento)}
+.pano{position:relative;overflow:hidden;flex:1.9 1 0;min-width:0;min-height:0;padding:0;text-align:left;color:var(--paper)}
+.ancha .pano:first-child{flex-grow:1}.ancha .pano{flex-grow:1.3}
+.pano img{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--viento)}
+.pano:hover img{transform:scale(1.025)}
+.pano:focus-visible{outline-color:var(--linen);outline-offset:-6px}
+.pano span{position:absolute;left:0;bottom:0;background:var(--ink);padding:9px 16px;max-width:100%}
+.pano b{display:block;font-weight:500;white-space:nowrap}.pano i{display:none;font-style:normal}
+.pano[aria-expanded=true] i{display:block}
+.texto{flex:1 1 0;min-width:0;min-height:170px;background:var(--linen);padding:clamp(18px,2.4vw,34px);display:flex;align-items:center}
+.texto h2{font-size:clamp(34px,4.4vw,62px)}
+.col.abierta{flex-grow:2.6}.col .pano[aria-expanded=true]{flex-grow:4.2}
+
+footer{background:var(--ink);color:var(--linen);padding:60px 0}
+footer .ancho{display:flex;flex-wrap:wrap;gap:28px 60px;align-items:flex-start}footer img{width:150px}footer a{text-underline-offset:4px}
+.pulgar,.cajon{display:none}
+
+.saltar{position:absolute;z-index:50;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:12px 18px}.saltar:focus{top:12px}
+.btn.claro{background:var(--sand);color:var(--ink)}.btn.claro:hover{background:var(--paper)}
+
+/* Accesos que aparecen al dejar la portada */
+.guia{position:fixed;z-index:20;inset:0 0 auto;background:var(--linen);border-bottom:6px solid var(--ink);transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--viento),visibility .4s}
+.guia.ver{transform:none;visibility:visible}
+.guia .ancho{display:flex;align-items:center;gap:28px;height:54px}.guia a{text-decoration:none;font-weight:500}.guia a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.guia-logo{margin-right:auto}.guia .btn{padding:8px 18px}
+
+/* 2. La casa */
+.casa{background:var(--paper);display:grid;grid-template-columns:47fr 53fr;grid-template-rows:auto 1fr;max-width:1500px;margin:auto}
+.casa{scroll-margin-top:-60px}.casa figure{margin:0;grid-row:1/3}.casa-ventana img{width:100%;filter:saturate(.72) sepia(.14)}
+.casa-ventana .nota{text-align:right;padding:14px 12px 40px}
+.casa-texto{padding:clamp(60px,8vw,120px) clamp(24px,5vw,72px) 40px clamp(36px,6vw,92px)}
+.casa-texto p{max-width:38ch;margin:28px 0 0 clamp(0px,7vw,110px)}
+.casa-cabana{justify-self:end;align-self:end;width:min(40%,300px);margin-right:clamp(24px,6vw,90px);aspect-ratio:.82;object-fit:cover;filter:saturate(.72) sepia(.14)}
+
+/* 5. Los alrededores */
+.alrededores{background:var(--forest);color:var(--linen);padding:clamp(60px,7vw,100px) 0 0}
+.rejilla{display:grid;grid-template-columns:1.25fr 1fr;gap:30px clamp(30px,5vw,80px);align-items:start}
+.mapa{grid-row:1/3;position:sticky;top:90px}.mapa svg{width:100%;display:block;overflow:visible}.mapa p{font-size:15px;margin:6px 0 50px}
+.rio{stroke:var(--sand);stroke-width:3;stroke-dasharray:1;transition:stroke-width .3s}
+.ruta{stroke:var(--linen);stroke-width:1.6;stroke-dasharray:5 6;opacity:.6;transition:stroke-width .3s,opacity .3s}.punto{fill:var(--linen);transform-box:fill-box;transform-origin:center;transition:transform .3s var(--viento)}
+.rotulos text{fill:var(--linen);font:13px var(--texto);paint-order:stroke;stroke:var(--forest);stroke-width:6px}
+.mapa[data-activo=semuc] .ruta.r-semuc,.mapa[data-activo=grutas] .ruta.r-grutas{stroke-width:3;opacity:1}
+.mapa[data-activo=semuc] .punto.r-semuc,.mapa[data-activo=grutas] .punto.r-grutas{transform:scale(1.6)}.mapa[data-activo=rio] .rio{stroke-width:7}
+.lugares h2{margin-bottom:26px}.lugar{border-top:1px solid #e9e0cf55}.lugares .btn{margin-top:26px}
+.lugar button{width:100%;padding:13px 0;text-align:left;font:500 28px/1.2 var(--titulo)}.lugar button:hover{color:var(--sand)}
+.js .lugar button:after{content:"+";float:right;font:400 24px/1.3 var(--texto)}.js .lugar button[aria-expanded=true]:after{content:"\2212"}
+.detalle{overflow:hidden}.detalle p{padding-bottom:18px;max-width:44ch}.js .lugar button[aria-expanded=false]{padding-bottom:13px}.js h3:has([aria-expanded=false])+.detalle{display:none}
+.alrededores :focus-visible,.noche :focus-visible,footer :focus-visible{outline-color:var(--sand)}
+.semuc{margin:0 calc(-1*clamp(0px,4vw,48px)) 0 0}.semuc img{width:100%;aspect-ratio:1.75;object-fit:cover;border:solid var(--ink);border-width:8px 0 0 8px;filter:saturate(.72) sepia(.14)}
+.semuc .nota{color:var(--sand);padding:0 0 4px}.semuc{display:flex;flex-direction:column-reverse}
+
+/* 6. El libro de visitas */
+.visitas{padding:clamp(60px,8vw,110px) 0}.visitas .ancho{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(36px,8vw,110px);align-items:center}
+.renglon{margin-top:34px;padding:0;font-size:30px;line-height:48px;background:repeating-linear-gradient(transparent 0 47px,#754c3866 47px 48px);padding-bottom:96px}
+.cifra{font:500 clamp(110px,15vw,190px)/.8 var(--titulo);font-variant-numeric:lining-nums}.puntaje p+p{margin:26px 0 8px}.puntaje a{font-weight:500;text-underline-offset:5px}
+
+/* 7. Estás en tu casa */
+.noche{background:var(--ink);color:var(--linen);display:grid;grid-template-columns:69fr 31fr}
+.noche-ventana{position:relative}.noche-ventana img{width:100%;height:min(72svh,640px);object-fit:cover;filter:saturate(.8) sepia(.1)}
+.noche-ventana i{position:absolute;background:var(--ink)}.noche-ventana i:nth-of-type(1){left:49%;top:0;bottom:0;width:8px}.noche-ventana i:nth-of-type(2){left:0;right:0;top:77%;height:8px}
+.noche-texto{padding:clamp(40px,6vw,84px) clamp(20px,3vw,44px)}.noche-texto p{margin-top:22px;max-width:32ch}
+.reserva,.practico{grid-column:1/-1;width:100%;max-width:1180px;margin:auto;padding:40px clamp(20px,4vw,48px) 0}
+.reserva{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end}.reserva label{font-size:15px;font-weight:500}
+.reserva input{display:block;width:100%;height:54px;margin-top:6px;padding:0 14px;border:0;border-radius:0;background:var(--linen);color:var(--ink);font:inherit;font-size:17px}.reserva .btn{height:54px;white-space:nowrap}
+.practico{display:grid;grid-template-columns:1fr 1.4fr;gap:40px clamp(40px,8vw,110px);padding-bottom:70px;padding-top:60px;align-items:start}
+.practico dl{margin:0}.practico dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #e9e0cf33}.practico dd{margin:0;text-align:right}.practico dt{font-weight:500}
+summary{padding:10px 0;cursor:pointer;font-weight:500}details{border-bottom:1px solid #e9e0cf33}details p{padding:0 0 16px;max-width:60ch}
+footer{border-top:8px solid var(--sand)}
+
+@media(max-width:820px){
+  .guia{display:none}html{scroll-padding-top:0}
+  .casa{scroll-margin-top:0;display:block;position:relative;padding-bottom:44px}.casa-ventana{width:88%}.casa-ventana .nota{padding:10px 0 0}
+  .casa-texto{padding:30px 22px 34px}.casa-texto p{margin:20px 0 0}.casa-cabana{width:58%;margin:0 0 0 auto}
+  .alrededores{padding-top:56px}.rejilla{display:flex;flex-direction:column;align-items:stretch;gap:26px}.mapa{order:0;position:static}.lugares{display:contents}.lugares h2{order:-1;margin:0}.lugar{order:1;margin-top:-26px}.lugares .btn{order:2;margin:0}.semuc{order:3;margin:10px -20px 0 14vw}
+  .mapa p{margin:4px 0 22px}.rotulos text{font-size:15px}
+  .visitas .ancho{grid-template-columns:1fr}.renglon{font-size:27px;margin-top:22px;padding-bottom:48px}
+  .noche{display:block}.noche-ventana img{height:78vw;object-position:60% 50%}.noche-texto{padding:34px 20px 0}
+  .reserva{grid-template-columns:1fr 1fr;padding-top:26px}.reserva label:first-of-type,.reserva .btn{grid-column:1/-1}
+  .practico{grid-template-columns:1fr;padding-top:40px;padding-bottom:44px}
+  .marco{--lx:6cqw;--lw:42cqw;--by:10.5cqw;--alto:max(340px,min(100svh - 270px,128cqw));height:auto;padding-top:var(--alto)}
+  .valle{left:0;top:var(--by);width:100cqw;height:calc(var(--alto) - var(--by))}.valle img{object-position:58% 50%}
+  .v1{top:var(--by);height:calc(var(--alto) - var(--by))}.v2,.suelta,.menu{display:none}.h1{left:0}
+  .saludo{position:static;padding:26px 6cqw 34px}.saludo h1{font-size:min(15cqw,76px);white-space:normal;line-height:.95}.saludo p{margin-top:12px}
+  .habitaciones{padding:56px 0 48px}
+  .libreta{margin-top:30px;padding:0 10px 0 0;max-width:460px}.tapa{inset:12px -2px -12px 12px}
+  .libro{grid-template-columns:1fr}
+  .cuarto{display:block;background:var(--paper)}.js .cuarto{grid-area:1/1;touch-action:pan-y}
+  .hoja{min-height:0;box-shadow:none;background:none;padding:22px}
+  .foto{padding-bottom:0}.foto:before{top:10px}.foto img{aspect-ratio:1.36;flex:none}.nota{font-size:25px;padding-top:12px}
+  .ficha{padding:8px 22px 30px}.ficha h3{font-size:36px}.ficha ul{margin:12px 0 20px}.ficha li{padding:7px 0}
+  .js .pestanas{display:none}.js .pasar{margin-top:28px}
+  .js .esquina,.esquina:hover{width:54px;height:54px}
+  .ventana{flex-direction:column;height:760px;--g:7px}
+  .col{flex-direction:row}.col.ancha{flex-grow:1}.ancha .pano,.ancha .pano:first-child,.pano{flex-grow:1.2}
+  .texto{min-width:132px;min-height:0;padding:16px}.texto h2{font-size:34px}
+  .col.abierta{flex-grow:2}.col .pano[aria-expanded=true]{flex-grow:3.4}
+  .pano span{padding:7px 12px;font-size:16px}
+  footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .pulgar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--linen);border-top:2px solid var(--ink)}
+  .pulgar .btn{flex:1}.abrir{background:var(--sand);padding:0 22px;font-weight:500}
+  .cajon[open]{display:grid;width:100%;max-width:none;margin:auto 0 0;border:0;border-top:7px solid var(--ink);background:var(--linen);color:var(--ink);padding:26px 24px calc(24px + env(safe-area-inset-bottom))}
+  .cajon::backdrop{background:#1f100bb3}
+  .cajon a{font:500 36px/1.4 var(--titulo);text-decoration:none}.cajon button{justify-self:end;padding:12px 0 12px 24px;font-weight:500}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .h1,.js .h2{animation:ancho 1.3s .25s var(--viento) backwards}.js .v1,.js .v2,.js .v3{animation:largo 1s .6s var(--viento) backwards}
+  .js .valle img{animation:respira 9s ease-out backwards}
+  .js .suelta{animation:posarse 1.1s 1.2s var(--viento) backwards}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .casa-ventana:not(.visto) .abre{clip-path:inset(0 100% 0 0)}.abre{clip-path:inset(0);transition:clip-path 1.3s var(--viento)}
+  .js .mapa:not(.visto) .rio{stroke-dashoffset:1}.mapa .rio{transition:stroke-dashoffset 2s var(--viento),stroke-width .3s}
+}
+@keyframes ancho{from{transform:scaleX(0)}}@keyframes largo{from{transform:scaleY(0)}}
+@keyframes respira{from{transform:scale(1.06)}}
+@keyframes posarse{from{opacity:0;transform:translate(-50px,-16px) rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

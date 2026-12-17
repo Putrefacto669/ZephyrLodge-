@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Zephyr River Lodge · Prototipo</title>
+<link rel="icon" href="logo/zephyr-icono.png"><link rel="preload" as="image" href="../assets/lodge-amanecer.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="04-prototipo.css"></head><body>
+<header class="llegada" id="inicio"><div class="marco">
+  <div class="valle"><img src="../assets/lodge-amanecer.webp" width="900" height="750" alt="Neblina del amanecer sobre el valle, con la piscina y el pabellón de palma del lodge"></div>
+  <i class="barra v1"></i><i class="barra v2"></i><i class="barra h1"></i><i class="barra h2"></i><i class="barra v3"></i>
+  <a class="logo" href="#inicio"><img src="logo/zephyr-color.webp" width="760" height="524" alt="Zephyr River Lodge"></a>
+  <nav class="menu" aria-label="Principal"><a href="#habitaciones">Habitaciones</a><a href="#vida">La vida en Zephyr</a><a href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener">Reservar</a></nav>
+  <div class="saludo"><h1>Primero, mira un rato.</h1><p>Lanquín, Alta Verapaz</p></div>
+  <img class="suelta" src="../assets/terraza-hamaca.webp" width="700" height="934" alt="Terraza de madera con hamaca entre los árboles">
+</div></header>
+<main>
+<section class="habitaciones" id="habitaciones" aria-labelledby="t-hab"><div class="ancho">
+  <h2 id="t-hab">Un cuaderno, cuatro cuartos</h2>
+  <div class="libreta"><div class="tapa" aria-hidden="true"></div>
+    <div class="libro">
+      <article class="cuarto" data-nombre="Dormitorios compartidos">
+        <div class="hoja foto"><img src="../assets/habitaciones/compartido.webp" width="900" height="675" alt="Dormitorio compartido con camas, litera y ventana hacia el bosque" draggable="false"><p class="nota">la ventana da al bosque</p></div>
+        <div class="hoja ficha"><h3>Dormitorios compartidos</h3><ul><li>Camas y literas</li><li>Ventanas al bosque</li><li>Wifi gratis</li><li>Casillero</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20los%20dormitorios%20compartidos">Consultar por WhatsApp</a></div>
+      </article>
+      <article class="cuarto" data-nombre="Dormitorio con vista">
+        <div class="hoja foto"><img src="../assets/habitaciones/dormitorio-vista.webp" width="900" height="600" alt="Dormitorio con ventanal frente a las montañas" draggable="false"><p class="nota">despertar mirando el valle</p></div>
+        <div class="hoja ficha"><h3>Dormitorio con vista</h3><ul><li>Ventanal de lado a lado</li><li>Vista a las montañas y al río</li><li>Wifi gratis</li><li>Casillero</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20el%20dormitorio%20con%20vista">Consultar por WhatsApp</a></div>
+      </article>
+      <article class="cuarto" data-nombre="Habitación privada">
+        <div class="hoja foto"><img src="../assets/habitaciones/privada.webp" width="900" height="675" alt="Habitación privada con dos camas y plantas" draggable="false"><p class="nota">descansar a tu ritmo</p></div>
+        <div class="hoja ficha"><h3>Habitación privada</h3><ul><li>Dos camas</li><li>Plantas y ventanas al verde</li><li>Wifi gratis</li><li>Casillero</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20la%20habitaci%C3%B3n%20privada">Consultar por WhatsApp</a></div>
+      </article>
+      <article class="cuarto" data-nombre="Cabañas de madera">
+        <div class="hoja foto"><img src="../assets/habitaciones/cabana.webp" width="700" height="934" alt="Cabaña de madera con techo de palma" draggable="false"><p class="nota">entre la vegetación</p></div>
+        <div class="hoja ficha"><h3>Cabañas de madera</h3><ul><li>Madera y techo de palma</li><li>Terraza entre la vegetación</li><li>Wifi gratis</li><li>Casillero</li></ul><a class="btn" target="_blank" rel="noopener" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20las%20caba%C3%B1as">Consultar por WhatsApp</a></div>
+      </article>
+      <button type="button" class="esquina" aria-label="Pasar a la siguiente habitación"></button>
+    </div>
+    <div class="pestanas" role="group" aria-label="Elegir habitación"><button type="button">Compartido</button><button type="button">Con vista</button><button type="button">Privada</button><button type="button">Cabaña</button></div>
+  </div>
+  <div class="pasar"><button type="button" data-paso="-1" aria-label="Habitación anterior">←</button><span class="cuenta" aria-live="polite"></span><button type="button" data-paso="1" aria-label="Habitación siguiente">→</button></div>
+</div></section>
+<section class="vida" id="vida" aria-labelledby="t-vida"><div class="ventana">
+  <div class="col"><button type="button" class="pano" aria-expanded="false"><img src="../assets/kdovzcfhdv6fhr0zp9yg.webp" alt="Terraza de madera rodeada de vegetación" loading="lazy"><span><b>La terraza</b><i>Madera, sombra y el monte enfrente.</i></span></button><div class="texto"><h2 id="t-vida">El día se va solo</h2></div></div>
+  <div class="col ancha"><button type="button" class="pano" aria-expanded="false"><img src="../assets/rv8kdf84mfvyfoztewc5.webp" alt="Piscina del lodge vista desde arriba" loading="lazy"><span><b>La piscina</b><i>Vista desde arriba, con su techo de palma.</i></span></button><button type="button" class="pano" aria-expanded="false"><img src="../assets/k13z8mq95bisnrspnbkq.webp" alt="Área común con mesas de madera" loading="lazy"><span><b>La mesa larga</b><i>Para comer junto a quien acabas de conocer.</i></span></button></div>
+  <div class="col"><button type="button" class="pano" aria-expanded="false"><img src="../assets/um6pmxz8u4aq2rnv4s3e.webp" alt="Piscina y pabellón de palma al atardecer" loading="lazy"><span><b>El último sol</b><i>Se mete detrás de las montañas.</i></span></button><div class="texto"><p>Toca un paño para abrirlo.</p></div></div>
+</div></section>
+</main>
+<footer><div class="ancho"><img src="logo/zephyr-color.webp" width="760" height="524" alt="Zephyr River Lodge" loading="lazy"><p>Barrio Esquipulas, Lanquín<br>Alta Verapaz, Guatemala</p><p><a href="tel:+50246460909">+502 4646 0909</a><br><a href="mailto:zephyrlodgelanquin@gmail.com">zephyrlodgelanquin@gmail.com</a></p></div></footer>
+<div class="pulgar"><a class="btn" href="https://wa.me/50246460909?text=Hola%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener">Reservar</a><button type="button" class="abrir">Menú</button></div>
+<dialog class="cajon" aria-label="Menú"><a href="#inicio">Inicio</a><a href="#habitaciones">Habitaciones</a><a href="#vida">La vida en Zephyr</a><button type="button">Cerrar</button></dialog>
+<script src="04-prototipo.js"></script></body></html>

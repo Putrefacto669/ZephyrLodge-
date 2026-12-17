@@ -191,7 +191,8 @@
 .sb-title {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 800;
+  font-stretch: 112%;
   font-size: clamp(22px, 7.6cqi, 40px);
   line-height: 0.98;
   color: var(--forest);
@@ -257,7 +258,7 @@
   bottom: 0;
   right: 11%;
   width: 4.5%;
-  background: linear-gradient(90deg, #a0204c, var(--magenta) 40%, #a0204c);
+  background: linear-gradient(90deg, #123f80, var(--magenta) 40%, #123f80);
   box-shadow: -3px 0 6px #0006, 3px 0 6px #0004;
 }
 .sb-cover--back .sb-strap { right: auto; left: 11%; }
@@ -281,7 +282,8 @@
 .sb-label__title {
   margin: 1cqi 0 3cqi;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 800;
+  font-stretch: 112%;
   font-size: clamp(18px, 7.2cqi, 40px);
   line-height: 1;
   color: var(--forest);
@@ -424,7 +426,7 @@
   text-transform: uppercase;
   line-height: 1.3;
 }
-.sb-stamp b { font-family: var(--serif); font-weight: 400; font-size: 2.3em; letter-spacing: 0; line-height: 1; }
+.sb-stamp b { font-family: var(--serif); font-weight: 800; font-stretch: 112%; font-size: 2.3em; letter-spacing: 0; line-height: 1; }
 
 .sb-sprig {
   position: absolute;
@@ -432,7 +434,7 @@
   bottom: 3cqi;
   width: 26cqi;
   aspect-ratio: 1;
-  background: url("../assets/flora.svg") center / contain no-repeat;
+  background: url("../assets/contornos.svg") center / contain no-repeat;
   opacity: 0.35;
   transform: rotate(-18deg);
 }
@@ -506,7 +508,7 @@
   box-shadow: inset 0 0 0 1px #3a2a1450;
 }
 .sb-price__k { font-family: var(--hand); font-size: clamp(14px, 3.8cqi, 18px); line-height: 1; }
-.sb-price b { font-family: var(--serif); font-weight: 400; font-size: clamp(15px, 4.6cqi, 22px); color: var(--forest); line-height: 1.1; }
+.sb-price b { font-family: var(--serif); font-weight: 800; font-size: clamp(15px, 4.6cqi, 22px); color: var(--forest); line-height: 1.1; }
 
 .sb-cta {
   display: inline-flex;

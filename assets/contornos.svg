@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round">
+  <!-- Ornamento propio de Zephyr Lodge: curvas de nivel de las montañas de Lanquín -->
+  <path d="M200 150c32-6 58 10 60 38s-26 46-58 44-52-22-50-46 18-30 48-36Z"/>
+  <path d="M196 118c52-10 96 14 100 62s-38 84-94 84-92-34-90-78 30-58 84-68Z"/>
+  <path d="M190 86c72-14 134 18 140 86s-50 120-128 122-130-46-128-110 42-84 116-98Z"/>
+  <path d="M184 54c92-18 172 22 180 108s-62 158-162 162S36 268 38 186 90 72 184 54Z"/>
+  <path d="M176 22c112-22 210 26 220 132s-74 196-196 200S6 296 8 196 62 44 176 22Z"/>
+  <path d="M44 330c40-18 80-8 118 6s82 22 120 4 76-34 112-20" opacity=".7"/>
+  <path d="M30 362c44-16 88-8 128 8s86 20 126 2 80-30 116-16" opacity=".5"/>
+</svg>

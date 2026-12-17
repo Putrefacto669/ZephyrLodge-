@@ -9,17 +9,17 @@ html.zt-loading body {
 }
 
 .preloader.zt {
-  --zt-forest: #0e2a1e;
-  --zt-night: #08180f;
+  --zt-forest: #0b2545;
+  --zt-night: #061629;
   --zt-pine-far: #24563a;
   --zt-pine: #2f6c46;
   --zt-hill: #2c634a;
-  --zt-lime: #8fd14f;
-  --zt-sun: #ffc93c;
-  --zt-orange: #f26b1d;
-  --zt-magenta: #d6336c;
-  --zt-turq: #0a86b8;
-  --zt-cream: #fff8ec;
+  --zt-lime: #4cc27a;
+  --zt-sun: #ffcf33;
+  --zt-orange: #ffcf33;
+  --zt-magenta: #1f5fbf;
+  --zt-turq: #7cc8f2;
+  --zt-cream: #ffffff;
   --zt-chalk: #f4ecd2;
 
   position: fixed;
@@ -35,7 +35,7 @@ html.zt-loading body {
   color: var(--zt-cream);
   background:
     radial-gradient(circle at 50% 38%, rgba(11, 138, 62, .35), transparent 60%),
-    radial-gradient(circle at 50% 40%, #12402a, var(--zt-forest) 55%, var(--zt-night));
+    radial-gradient(circle at 50% 40%, #13355f, var(--zt-forest) 55%, var(--zt-night));
   transition: opacity .7s ease, visibility .7s;
 }
 
@@ -317,7 +317,9 @@ html.zt-loading body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-family: "Titan One", "Arial Black", sans-serif;
+  font-family: "Archivo", Arial, sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
   font-size: 22px;
   letter-spacing: .06em;
   line-height: 1;
@@ -362,7 +364,7 @@ html.zt-loading body {
   width: 0%;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, .18) 0 4px, transparent 4px 9px),
-    linear-gradient(90deg, var(--zt-lime), var(--zt-sun) 45%, var(--zt-orange) 75%, var(--zt-magenta));
+    linear-gradient(90deg, var(--zt-turq), var(--zt-lime) 45%, var(--zt-sun) 75%, var(--zt-orange));
 }
 
 .zt-meta {

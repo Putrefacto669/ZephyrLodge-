@@ -359,7 +359,7 @@
     progress = 100;
     render();
     root.classList.add('is-done');
-    label.textContent = 'Respira montaña.';
+    label.textContent = '¡Bienvenido a Zephyr!';
 
     if (!reduceMotion) {
       leaving = true;

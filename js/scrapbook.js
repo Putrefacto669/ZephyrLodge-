@@ -13,7 +13,7 @@
   if (!host || !cards.length) return;
 
   const WHATSAPP = 'https://wa.me/50246460909';
-  const COLORS = ['var(--magenta)', 'var(--turq)', 'var(--orange)', 'var(--jungle)'];
+  const COLORS = ['var(--blue)', 'var(--sky-deep)', 'var(--green-deep)', 'var(--ink)'];
   const ROTATIONS = [-3, 2.5, -2, 3];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 860px)');

@@ -1,21 +1,31 @@
-# Zephyr Lodge — Landing page
+# Zephyr River Lodge: landing page
 
-Landing page responsive para Zephyr Lodge, Lanquín, Alta Verapaz, Guatemala. Construida con HTML, CSS y JavaScript vanilla; no requiere framework ni proceso de compilación.
+Landing page de Zephyr River Lodge (Lanquín, Alta Verapaz, Guatemala). HTML, CSS y JavaScript sin frameworks ni compilación.
+
+La página cuenta una historia en dos actos: **The Quiet** (serif, lino y verde) y **The Wild** (letra pesada, terracota y marigold). El cambio ocurre en la sección `#giro`.
 
 ## Estructura
 - `index.html`: contenido y estructura.
-- `css/styles.css`: diseño responsive, paleta y animaciones.
-- `js/main.js`: menú móvil y animaciones al desplazarse.
-- `css/preloader-tucan.css` y `js/preloader-tucan.js`: pantalla de carga con un tucán pico iris dibujado a mano. Sigue la carga real de la página; los tiempos mínimo y máximo están al inicio del JS (`MIN_FIRST_VISIT`, `MIN_REPEAT_VISIT`, `MAX_WAIT`).
+- `css/styles.css`: colores, tipografía y composición. Los colores y el tamaño del logo (`--logo`) están al inicio.
+- `css/animations.css`: todo el movimiento. Solo se aplica si la persona no pidió reducirlo.
+- `css/responsive.css`: composiciones de tableta y móvil.
+- `js/transitions.js`: escenas ligadas al scroll.
+- `js/interactions.js`: diario de habitaciones y comparador de día y noche.
+- `js/idioma.js`: todos los textos en español e inglés, y el selector ES / EN. `?lang=en` o `?lang=es` abre la página en ese idioma.
+- `js/main.js`: menú y consulta por WhatsApp.
+- `brand/`: propuestas de marca y versiones anteriores completas.
+
+`css/scrapbook.css`, `css/preloader-tucan.css`, `js/scrapbook.js` y `js/preloader-tucan.js` son de una versión anterior y la página ya no los carga.
 
 ## Ejecutar
-Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático. Para GitHub Pages, configura Pages para desplegar desde la rama principal y la raíz.
+Sirve la carpeta con cualquier servidor estático, por ejemplo `python -m http.server 5517`. En GitHub Pages, despliega desde la raíz de la rama principal.
 
 ## Antes de publicar
-- Sustituye las imágenes de Unsplash por fotografías autorizadas y propias del lodge.
-- Confirma con el negocio los datos de contacto, enlaces, servicios y habitaciones.
-- Añade el logotipo oficial y valoraciones verificadas si se desea mostrar puntuación de plataformas externas.
-- El enlace de opiniones abre una búsqueda de Tripadvisor; no se muestra una puntuación no verificada.
+- Confirmar la capacidad de cada habitación (dice "Capacidad por confirmar").
+- Reemplazar las dos tarjetas reservadas por reseñas reales, con nombre, país y permiso.
+- Confirmar la hora de salida: el sitio dice 11:00 y Hostelworld 12:00.
+- Pedir permiso a las personas reconocibles en la foto del bar.
+- El patrón de `assets/texturas/` es original y no reproduce textiles q'eqchi'. Lo ideal es encargar uno a tejedoras de la zona y darles crédito.
 
-## Contacto incluido en el diseño
-WhatsApp: +502 4646 0909 · zephyrlodgelanquin@gmail.com
+## Contacto incluido
+WhatsApp +502 4646 0909 · zephyrlodgelanquin@gmail.com
